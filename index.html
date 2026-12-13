@@ -1032,6 +1032,8 @@ function snapTable(v){
   return `<div class="tw"><table><tr><th>Questionnaire</th><th>Score</th><th>Level</th></tr>${x.map(r=>`<tr><td>${esc(r.questionnaire||"")}</td><td>${esc(r.score==null?"":r.score)}${r.max?" / "+esc(r.max):""}</td><td>${esc(r.level||"")}</td></tr>`).join("")}</table></div>`;
 }
 const tx=v=>{let x=v;if(typeof x==="string"){try{const p=JSON.parse(x);if(Array.isArray(p))x=p}catch(err){}}return `<p style="white-space:pre-wrap;margin:0 0 10px">${esc(Array.isArray(x)?x.join(", "):(x||"\u2014"))}</p>`};
+const clientName=c=>String((c.i&&c.i.signature)||"").replace(/\s*\(signed[^)]*\)\s*$/,"").trim();
+const clientEmail=c=>(c.i&&c.i.email)||(c.s[0]&&c.s[0].email)||"";
 async function renderAdmin(){
   const box=$("v-admin");
   if(!isAdmin()){box.innerHTML=`<div class="panel"><h2>Practitioner Admin View</h2><p class="muted">This page is for the practitioner only.</p></div>`;return}
@@ -1046,7 +1048,7 @@ async function renderAdmin(){
    <p class="muted">${clients.length} clients &middot; ${A.length} saved scores &middot; ${M.length} messages</p>
    <button class="btn ghost" data-act="adm-refresh">Refresh</button></div>
    <h2 style="margin:8px 0 14px">Clients</h2>
-   ${clients.length?clients.map(c=>`<details><summary>${esc((c.i&&c.i.email)||(c.s[0]&&c.s[0].email)||"Client "+String(c.id).slice(0,8))} &middot; ${c.s.length} scores</summary>
+   ${clients.length?clients.map(c=>`<details><summary><strong style="font-size:1.1rem">${esc(clientName(c)||clientEmail(c)||"Client "+String(c.id).slice(0,8))}</strong>${clientName(c)&&clientEmail(c)?`<br><span class="muted" style="font-weight:400">${esc(clientEmail(c))}</span>`:""}<br><span class="muted" style="font-weight:400;font-size:.85rem">${c.s.length} scores</span></summary>
      ${c.i?`<div class="eyebrow">Goals</div>${tx(c.i.goals)}<div class="eyebrow">Health conditions</div>${tx(c.i.health_conditions)}<div class="eyebrow">Medications, supplements, allergies</div>${tx(c.i.medications)}<div class="eyebrow">Signature</div>${tx(c.i.signature)}${c.i.created_at?`<p class="muted" style="font-size:.85rem">Intake saved ${esc(fmtDT(c.i.created_at))}</p>`:""}`:`<p class="muted">No intake saved yet.</p>`}
      <div class="eyebrow">Scores</div>${c.s.length?`<div class="tw"><table><tr><th>Date</th><th>Questionnaire</th><th>Score</th><th>Level</th></tr>${c.s.map(r=>`<tr><td>${esc(fmtDT(r.created_at))}</td><td>${esc(r.questionnaire_name)}</td><td>${esc(r.score)}</td><td>${esc(r.risk_level)}</td></tr>`).join("")}</table></div>`:`<p class="muted">No scores yet.</p>`}</details>`).join(""):`<p class="muted">No clients yet.</p>`}
    <h2 style="margin:32px 0 14px">Contact messages</h2>
