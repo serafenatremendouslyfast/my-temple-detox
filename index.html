@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My Temple Detox</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: single calm column, one section at a time; sage + gold, terracotta only for actions */
+:root{
+  --bg:#faf6ea; --surface:#ffffff; --fg:#26301a; --muted:#5b6350; --line:#ddd6bf;
+  --sage:#55672f; --sage-soft:#e8ecd8; --terra:#8a6420; --terra-ink:#ffffff; --gold:#c9a24a;
+  --mild:#9bb59f; --mod:#d9a441; --sev:#b5503c; --alert-bg:#fbe9e3; --alert-fg:#7a2e1c;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Nunito Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a2014; --surface:#232b1b; --fg:#f1eedd; --muted:#b2b8a2; --line:#38422b;
+  --sage:#a9bd7a; --sage-soft:#2c3720; --terra:#d4a94f; --terra-ink:#1c1708; --gold:#d9b66e;
+  --mild:#7fa085; --mod:#d9a441; --sev:#d9705c; --alert-bg:#3a2520; --alert-fg:#f3c6b9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a2014; --surface:#232b1b; --fg:#f1eedd; --muted:#b2b8a2; --line:#38422b;
+  --sage:#a9bd7a; --sage-soft:#2c3720; --terra:#d4a94f; --terra-ink:#1c1708; --gold:#d9b66e;
+  --mild:#7fa085; --mod:#d9a441; --sev:#d9705c; --alert-bg:#3a2520; --alert-fg:#f3c6b9; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1080px;margin:0 auto}
+[data-view="quiz"],[data-view="result"],[data-view="progress"],[data-view="contact"],[data-view="start"]{max-width:860px;margin-left:auto;margin-right:auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,7vw,3.8rem)} h2{font-size:clamp(1.8rem,4.5vw,2.4rem)} h3{font-size:1.45rem}
+p{margin:0 0 1em} .muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);font-weight:700}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.mainnav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.nl{text-decoration:none;display:inline-flex;align-items:center;background:none;border:0;padding:.5em .5em;font-size:.93rem;border-radius:8px;font-weight:600;color:var(--fg);cursor:pointer;min-height:44px}
+.nl:hover{background:var(--sage-soft)}
+.mainnav .btn{padding:.6em 1.3em;margin-left:6px}
+.burger{display:none;background:none;border:1.5px solid var(--sage);border-radius:10px;width:44px;height:44px;color:var(--sage);cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:860px){.burger{display:inline-flex}.mainnav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:8px}.mainnav.open{display:flex}.mainnav .nl,.mainnav .btn{text-align:left;margin-left:0}}
+.slider{position:relative;border-radius:18px;overflow:hidden;margin:18px 0 8px;aspect-ratio:3/1;min-height:300px;background:var(--sage)}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.slide.on{opacity:1;visibility:visible}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,26,12,.8),rgba(20,26,12,.12) 70%)}
+.sov{position:absolute;z-index:1;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:clamp(56px,8vw,72px);color:#fff;max-width:640px;display:grid;gap:10px;justify-items:start}
+.sov h2{color:#fff;font-size:clamp(1.5rem,3.4vw,2.3rem)}
+.sov p{margin:0;font-size:1.05rem}
+.ph{position:absolute;z-index:1;top:12px;right:14px;font-size:.75rem;color:#fff;opacity:.85;letter-spacing:.06em}
+.sctl{position:absolute;z-index:2;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:center;gap:10px}
+.sctl button{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:999px;min-width:40px;height:40px;padding:0 14px;cursor:pointer;font-size:.85rem}
+.dots{display:flex;gap:6px}
+.sctl .dot{min-width:20px;width:20px;height:20px;padding:0;background:rgba(255,255,255,.3)}
+.sctl .dot[aria-current="true"]{background:#fff}
+@media(max-width:600px){.slider{aspect-ratio:4/5;min-height:440px}}
+.brand{font-family:var(--display);font-size:1.6rem;font-weight:700;color:var(--sage);cursor:pointer;background:none;border:0;padding:0}
+.brand span{color:var(--gold)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--terra);color:var(--terra-ink);border:0;border-radius:999px;padding:.8em 1.6em;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--sage);border:2px solid var(--sage)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{padding:40px 0 28px;display:grid;gap:18px;max-width:680px}
+.hero p{font-size:1.15rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:18px 0 32px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card{padding:0;overflow:hidden;border-radius:18px;gap:0}
+.card .cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cimg{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center}
+.cimg .num{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--sage);display:grid;place-items:center;font-weight:700}
+.cimg .ph2{position:absolute;right:10px;bottom:8px;font-size:.7rem;color:#fff;opacity:.85}
+.hero .sub{font-size:1.1rem;margin:18px 0 4px;color:var(--sage)}
+.hero .tag{font-family:var(--display);font-size:1.25rem;color:var(--gold-deep,var(--sage));font-style:italic}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.how .step{font-family:var(--display);color:var(--gold);font-size:1.1rem;display:block}
+.attn{background:var(--sage-soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 18px;margin:0 0 28px;font-size:.92rem}
+.attn b{display:block;margin-bottom:2px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.badge{font-size:.8rem;font-weight:700;padding:.2em .8em;border-radius:999px;background:var(--sage-soft);color:var(--sage)}
+.badge.l0{background:var(--sage-soft)} .badge.l1{background:var(--mild);color:#13211a} .badge.l2{background:var(--mod);color:#2b1f05} .badge.l3{background:var(--sev);color:#fff}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);margin-bottom:24px}
+.progress{height:8px;background:var(--sage-soft);border-radius:99px;overflow:hidden;margin:10px 0 24px}
+.progress i{display:block;height:100%;background:var(--sage);transition:width .3s}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q .name{font-weight:600;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:block;text-align:center;font-size:.8rem;padding:.55em .2em;border:1.5px solid var(--line);border-radius:10px;line-height:1.2;min-height:44px;display:flex;align-items:center;justify-content:center}
+.opts input:checked+span{background:var(--sage);border-color:var(--sage);color:var(--surface);font-weight:700}
+.opts input:focus-visible+span{outline:3px solid var(--gold)}
+@media(max-width:520px){.opts{grid-template-columns:repeat(5,1fr)}.opts span{font-size:.68rem;padding:.4em 0}}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.scale{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:18px 0 6px}
+.scale div{padding:10px 8px;text-align:center;font-size:.82rem;font-weight:700;border-radius:8px;opacity:.45;color:#13211a}
+.scale div.on{opacity:1;box-shadow:0 0 0 3px var(--gold)}
+.scale .a{background:var(--mild)} .scale .b{background:var(--mod)} .scale .c{background:var(--sev);color:#fff}
+.alert{background:var(--alert-bg);color:var(--alert-fg);border-radius:12px;padding:16px 18px;margin:16px 0;border:1px solid var(--sev)}
+.alert strong{display:block;margin-bottom:4px}
+.fu label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.fu input{margin-top:.4em;accent-color:var(--sage);width:18px;height:18px}
+table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:.95rem}
+.tw{overflow-x:auto}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:.92rem}
+.field input,.field select,.field textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.7em .9em;width:100%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin-bottom:14px}
+.check input{margin-top:.35em;accent-color:var(--sage);width:18px;height:18px}
+.ok{background:var(--sage-soft);border-radius:12px;padding:16px 18px}
+.ab-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;margin:18px 0 28px}
+@media(max-width:760px){.ab-hero{grid-template-columns:1fr}}
+.ab-img{border-radius:18px;aspect-ratio:4/3;background:linear-gradient(135deg,#8a6420,#d9b66e);position:relative}
+.ab-img span{position:absolute;right:12px;bottom:10px;color:#fff;font-size:.75rem;opacity:.9}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0 28px}
+.g3 .tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.g3 .tile h3{margin:4px 0 6px}.g3 .tile p{margin:0;color:var(--muted);font-size:.95rem}
+.g3.g2{grid-template-columns:repeat(2,1fr)}
+.g3.g2 .vision{grid-column:1/-1}
+@media(max-width:640px){.g3.g2{grid-template-columns:1fr}}
+.quote{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.9rem);font-style:italic;color:var(--sage);border-left:4px solid var(--gold);padding:6px 0 6px 18px;margin:26px 0}
+.ab-sec ul{padding-left:1.1em;margin:6px 0}.ab-sec li{margin:4px 0}
+.goal-list{display:grid;gap:8px;margin:12px 0}
+.goal-list label{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
+.linkbtn{background:none;border:0;padding:0;color:var(--sage);text-decoration:underline;cursor:pointer;font:inherit}
+.intake{border-left:4px solid var(--gold)}
+footer .fl{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+footer .fl a,footer .fl button{color:var(--sage);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;font:inherit}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:40px;font-size:.85rem;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:8px 0 8px}
+.how div{border-left:3px solid var(--gold);padding-left:12px}
+.how b{font-family:var(--display);font-size:1.25rem;display:block}
+.info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:8px;border-radius:50%;border:1.5px solid var(--sage);background:transparent;color:var(--sage);font:italic 700 .8rem var(--display);cursor:pointer;vertical-align:middle;padding:0}
+.info[aria-expanded="true"]{background:var(--sage);color:var(--surface)}
+.def{margin:0 0 10px;padding:8px 12px;background:var(--sage-soft);border-radius:8px;font-size:.9rem;color:var(--fg)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:18px 0}
+.chartcard{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;background:var(--surface)}
+.chartcard h3{font-size:1.25rem;margin-bottom:4px}
+.chartcard svg{width:100%;height:auto;display:block}
+.chart text{font:10px var(--body);fill:var(--muted)}
+.chart .val{font-weight:700;fill:var(--fg)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mail{max-width:520px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg);font-size:.92rem}
+.navr{display:flex;gap:8px;flex-wrap:wrap}
+.vopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.vopts label{position:relative;cursor:pointer;min-width:0}
+.vopts input{position:absolute;opacity:0}
+.vopts span{display:flex;align-items:center;padding:.6em .9em;border:1.5px solid var(--line);border-radius:10px;min-height:44px;font-size:.95rem}
+.vopts input:checked+span{background:var(--sage);border-color:var(--sage);color:var(--surface);font-weight:700}
+.vopts input:focus-visible+span{outline:3px solid var(--gold)}
+.oth{margin-top:8px;width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.7em .9em}
+.tips{padding-left:1.1em;margin:8px 0 0}.tips li{margin-bottom:6px}
+[data-view]{display:none} [data-view].show{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== Calmer layout overrides (declutter) ===== */
+[hidden]{display:none!important}
+body{font-size:16px;line-height:1.7}
+.wrap{padding-bottom:24px}
+header.top{padding:14px 0}
+.brand{font-size:1.5rem}
+.nl{font-size:.9rem;color:var(--muted);padding:.5em .6em}
+.nl:hover{color:var(--fg);background:var(--sage-soft)}
+.mainnav .btn{padding:.55em 1.2em}
+[data-view]{padding-top:32px;padding-bottom:12px}
+[data-view="auth"]{max-width:560px;margin-left:auto;margin-right:auto}
+h1{font-size:clamp(2rem,5.5vw,3rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,3.6vw,2rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1.1em}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;margin-bottom:10px}
+.btn{padding:.75em 1.5em;font-weight:600}
+.slider{border-radius:16px;margin:0 0 44px;aspect-ratio:16/6;min-height:320px}
+@media(max-width:600px){.slider{aspect-ratio:4/5;min-height:420px}}
+.hero{padding:0 0 40px;gap:14px;max-width:660px}
+.hero p{font-size:1.08rem}
+.hero .sub{font-family:var(--body);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:14px 0 0;color:var(--sage)}
+.hero .tag{font-size:1.15rem}
+.how{gap:32px;margin:0 0 48px}
+.how div{border-left:0;padding-left:0;border-top:2px solid var(--gold);padding-top:14px}
+.panel{border:0;border-radius:18px;padding:clamp(22px,4vw,40px);margin-bottom:32px;box-shadow:0 1px 2px rgba(38,48,26,.06),0 10px 28px rgba(38,48,26,.05)}
+.panel[style*="border-left"],.intake{border-left:0!important}
+.cards{gap:24px;margin:24px 0 40px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{border:0;border-radius:16px;box-shadow:0 1px 2px rgba(38,48,26,.06),0 10px 28px rgba(38,48,26,.05)}
+.card .cb{padding:22px 24px 24px;gap:12px}
+.cimg{aspect-ratio:16/8}
+.cimg .num{width:30px;height:30px;font-size:.85rem}
+.attn{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 0;margin:32px 0;color:var(--muted);font-size:.85rem}
+.attn b{display:inline;margin-right:6px;color:var(--fg)}
+.panel .attn{margin:18px 0}
+.g3{gap:20px;margin:20px 0 40px}
+.g3 .tile{border:0;border-radius:16px;padding:22px 24px;box-shadow:0 1px 2px rgba(38,48,26,.06),0 10px 28px rgba(38,48,26,.05)}
+.g3 .tile h3{font-size:1.15rem}
+.quote{border-left:0;text-align:center;max-width:640px;margin:44px auto;padding:12px 8px}
+.ab-hero{gap:40px;margin:0 0 40px}
+.goal-list{gap:6px}
+.goal-list label{border:0;background:var(--bg);padding:13px 16px}
+.progress{height:6px}
+.q{padding:18px 0}
+.opts span{border-width:1px}
+.chartcard{border:0;background:var(--bg)}
+.cgrid{gap:20px}
+.field input,.field select,.field textarea,.oth,#goal-other{border-width:1px;padding:.75em 1em}
+.field textarea,.panel textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.75em 1em}
+footer{margin-top:64px;padding-top:32px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:50;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.bad{background:var(--sev);color:#fff}
+.adm details{background:var(--surface);border-radius:14px;padding:14px 20px;margin-bottom:10px;box-shadow:0 1px 2px rgba(38,48,26,.06)}
+.adm summary{cursor:pointer;font-weight:600}
+.adm details>*:not(summary){margin-top:12px}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top">
+  <button class="brand" id="home-btn" aria-label="My Temple Detox home">My Temple <span>Detox</span></button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+  <nav class="mainnav" id="mainnav" aria-label="Main"><button class="nl" data-nav="home">Home</button><button class="nl" data-nav="why">Why My Temple Detox?</button><button class="nl" data-nav="goals">Goals</button><button class="nl" data-nav="quiz">Assessments</button><button class="nl" data-nav="progress">My Results</button><button class="nl" data-nav="about">About</button><button class="nl" data-nav="contact">Contact</button><button class="nl" id="nav-admin" data-nav="admin" hidden>Practitioner Admin View</button><button class="nl" id="nav-auth" data-nav="auth">Log in</button><button class="btn" id="nav-signup" data-nav="start">Sign up</button></nav>
+</header>
+
+<main>
+<section data-view="home" class="show" id="v-home">
+  <section class="slider" id="slider" aria-roledescription="carousel" aria-label="Welcome to My Temple Detox">
+    <div id="slides"></div>
+    <div class="sctl"><button id="s-prev" aria-label="Previous slide">&lsaquo;</button><div class="dots" id="dots"></div><button id="s-play" aria-label="Pause slideshow">Pause</button><button id="s-next" aria-label="Next slide">&rsaquo;</button></div>
+  </section>
+  <div class="hero" id="about">
+    <div class="eyebrow">Identify &middot; Detox &middot; Transform</div>
+    <h1>Know Thyself. Cleanse What No Longer Serves You. Take Aim at Your Best Self.</h1>
+    <h3 class="sub">Introduction</h3>
+    <p>Every wellness journey is personal. Through awareness, discovery, and understanding, we will support you in making intentional lifestyle choices that nurture your body, mind, and spirit. Embrace a healthier, more vibrant version of yourself while cultivating habits that lead to lasting wellness.</p>
+    <p class="tag">Because detox isn't an event. It's a lifestyle.</p>
+    <h3 class="sub">Invitation</h3>
+    <p>Complete a series of wellness assessments, and together we will review your results, discuss your goals, and develop a personalized wellness plan designed to help you identify priorities, overcome challenges, and build sustainable habits for lifelong wellness.</p>
+    <div class="ctas"><button class="btn" id="start-first">Begin your assessment</button><button class="btn ghost" data-nav="how">How it works</button></div>
+  </div>
+  <div class="how" id="how">
+    <div><span class="step">01</span><b>Take the assessments</b><span class="muted">Six guided questionnaires, at your own pace. Score each one as you finish it.</span></div>
+    <div><span class="step">02</span><b>See your risk levels</b><span class="muted">Each score is placed on a clear mild, moderate or severe scale with tailored next steps.</span></div>
+    <div><span class="step">03</span><b>Learn and cleanse</b><span class="muted">Tap any term for a quick definition, then retake later to compare your progress.</span></div>
+  </div>
+  <div class="panel" id="why"><div class="eyebrow">Why My Temple Detox?</div>
+    <h2>Your body is where your whole life happens.</h2>
+    <p style="margin-top:12px;max-width:680px">At My Temple Detox you will find a warm, judgment-free community for people who want to wake up feeling rested and refreshed, enjoy more energy and vitality, and think with greater clarity. You do not have to figure it out alone. Tell us your goals, take your first check-in, and meet a practitioner who will listen.</p>
+    <p><button class="btn" id="why-start">Start your journey</button></p>
+    <p class="muted" style="font-size:.85rem;margin:0">Educational wellness support. Not medical advice.</p></div>
+  <h2 id="assess-h" style="margin-top:28px">Your assessments</h2><p class="muted" style="margin:6px 0 14px">Take them in any order and at your own pace. You'll get your score and guidance after each one.</p>
+  <div class="panel" style="border-left:4px solid var(--sage)"><h3>Start with your goals</h3>
+    <p style="margin:6px 0">Every cleanse runs on what you want from it, and on water and minerals first of all. Read about the detoxification goals people choose, and see simple hydration habits to begin with before you take your first assessment.</p>
+    <p style="margin:0"><button class="btn" data-nav="goals">Read about the goals</button> <button class="btn ghost" data-nav="hgoals">Open the hydration goals</button></p></div>
+  <div class="panel intake"><h3>Health intake required before you begin</h3>
+    <p style="margin:6px 0">To shape your cleanse safely, we ask for four things before your first questionnaire:</p>
+    <ul><li>Your detoxification goals</li><li>Health conditions and diagnoses</li><li>Medications, supplements and allergies</li><li>Medical acknowledgment and signature</li></ul>
+    <p><button class="btn" data-nav="start">Get started</button></p>
+    <p class="muted" style="font-size:.85rem;margin:0">Stored privately, visible only to you and your practitioner.</p></div>
+  <div class="cards" id="cards"></div>
+  <div class="attn" role="note"><b>Attention</b> These questionnaires are NOT meant to diagnose intoxication, or any ailment or disease. They can alert you if you have frequent symptoms that could indicate a higher degree of toxicity risk. If you have significant symptoms, consult a medical doctor immediately.</div>
+  <div class="panel" id="overall-panel" hidden>
+    <h2>Your overall results</h2>
+    <div class="tw"><table id="overall-table"></table></div>
+    <p style="margin-top:16px"><button class="btn" id="overall-contact">Ask a practitioner to contact me</button></p>
+  </div>
+</section>
+
+<section data-view="start" id="v-start"></section>
+<section data-view="about" id="v-about">
+  <div class="ab-hero"><div><div class="eyebrow">About Serafena</div><h1 style="font-size:clamp(1.9rem,4.5vw,2.8rem)">A crisis became an invitation to transformation.</h1>
+    <p>For most of my life I lived in Los Angeles, and I found myself caught in destructive patterns and unhealthy lifestyle choices that led me far from the life I was created to live. By 2020, I faced a significant health and spiritual crisis that became a turning point.</p>
+    <p><b>What seemed like a devastating setback became an invitation to transformation.</b></p></div>
+    <div class="ab-img" role="img" aria-label="Herbal tea, rosemary and a linen journal in soft morning light"><span>Herbal tea, rosemary and a linen journal in soft morning light (photo goes here)</span></div></div>
+  <div class="ab-sec panel"><p>During that season I felt a clear calling from God to begin a journey of fasting, cleansing, prayer and restoration. Although I knew very little about fasting, I stepped forward in faith and traveled to a retreat in the California desert, where I experienced a profound renewal of body, mind and spirit.</p>
+    <h3>Fasting, prayer, and the slow work of restoration</h3>
+    <p>Through fasting, hydrotherapies, disciplined nutrition, prayer and intentional lifestyle changes, my life began to change. More importantly, I encountered God's presence in a way that awakened a deeper sense of purpose.</p>
+    <p>That experience inspired years of study into detoxification, holistic wellness and faith-centered living. Today I continue expanding my education in drugless health sciences and natural wellness while sharing the principles that helped transform my own life.</p>
+    <p>My mission is to encourage others to pursue wellness from a whole-person perspective, nurturing the spirit, mind and body together. I believe every person has the capacity for renewal, hope and restoration.</p>
+    <p>This work is more than a profession for me. It is a calling. I consider it a ministry dedicated to serving others and pointing people toward the love, grace and healing found in Jesus Christ.</p>
+    <p><i>May your journey lead you closer to health, purpose, and the presence of God.</i></p></div>
+  <div class="g3">
+    <div class="tile"><div class="eyebrow">Background</div><h3>Lived experience</h3><p>A health and spiritual crisis in 2020 led to a season of fasting, cleansing, hydrotherapies and prayer in the California desert, a renewal of body, mind and spirit.</p></div>
+    <div class="tile"><div class="eyebrow">Background</div><h3>Continuing study</h3><p>Years of study into detoxification, holistic wellness and faith-centered living, and ongoing education in drugless health sciences and natural wellness.</p></div>
+    <div class="tile"><div class="eyebrow">Background</div><h3>Assessment-led guidance</h3><p>These questionnaires come from the toxicity work taught through The Health Sciences Academy, so progress is measured rather than guessed at.</p></div></div>
+  <div class="eyebrow">A belief I work by</div>
+  <div class="quote">"Your body is not a problem to solve &mdash; it's a temple to tend."</div>
+  <h2>What guides this work</h2>
+  <div class="g3 g2">
+    <div class="tile"><h3>Mission</h3><p>To encourage others to pursue wellness from a whole-person perspective, nurturing spirit, mind and body together, with education rather than fear, and gentle cleansing rather than extremes.</p></div>
+    <div class="tile"><h3>Goal</h3><p>For everyone who starts an assessment to leave with a clear score, a plain-language explanation, and one next step they can take this week.</p></div>
+    <div class="tile ab-sec"><h3>Principles</h3><ul class="muted"><li>Meet people where they are: no shame, no fear tactics.</li><li>Educate before you direct: understanding comes before protocol.</li><li>Gentle and consistent beats fast and harsh.</li><li>Know the limits: self-assessment never replaces a doctor.</li></ul></div>
+    <div class="tile ab-sec"><h3>What you can expect</h3><ul class="muted"><li>Clear scores, with your risk level spelled out in plain language.</li><li>Guidance matched to your results and your week in the cleanse.</li><li>Discretion: your results and questions stay yours.</li><li>Honesty about what these questionnaires can and cannot tell you.</li></ul></div>
+    <div class="tile vision"><h3>Vision</h3><p>A world where people read their own bodies as clearly as they read a label, and where cleansing is something you understand, not something done to you.</p></div></div>
+  <div class="eyebrow">Why Temple Detox</div><h2>Thoughtful cleansing, without the noise</h2>
+  <div class="g3">
+    <div class="tile"><h3>Questions before products</h3><p>Nothing here is chosen for you to buy. You start with symptoms and scores, so any next step is aimed at what you actually answered.</p></div>
+    <div class="tile"><h3>Progress you can see</h3><p>Every retake is charted against the last. Improvement shows up as a line that falls, not as a feeling you have to take on faith.</p></div>
+    <div class="tile"><h3>Six loads, not one</h3><p>Hydration, heavy metals, chemicals, digestion, liver and fungal overgrowth each get their own questionnaire, because a single 'detox' rarely fits them all.</p></div>
+    <div class="tile"><h3>Support over weeks</h3><p>A cleanse programme sends one tip and one small action a week, matched to where you are, support that lasts longer than a single appointment.</p></div></div>
+  <p><button class="btn" data-nav="quiz">Begin your assessment</button> <button class="btn ghost" data-nav="contact">Ask a question</button></p>
+  <div class="attn" role="note"><b>Attention</b> These questionnaires are NOT meant to diagnose intoxication, or any ailment or disease. They can alert you if you have frequent symptoms that could indicate a higher degree of toxicity risk. If you have significant symptoms, consult a medical doctor immediately.</div>
+  <p><button class="btn ghost" data-nav="contact">Get in touch</button></p>
+</section>
+<section data-view="goals" id="v-goals">
+  <div class="panel" style="margin-top:18px"><div class="eyebrow">Your goals</div><h1 style="font-size:clamp(1.9rem,4.5vw,2.8rem)">Know where you're headed</h1>
+  <p class="muted" style="max-width:640px">Every cleanse starts with what you want from it. Read about the goals below, then choose the ones that are yours when you sign up. <button type="button" class="linkbtn" data-nav="hgoals">Jump to the hydration goals</button></p></div>
+  <div class="eyebrow">Detoxification goals</div><h2>What are your detoxification goals?</h2><p class="muted">Would you like to&hellip;</p>
+  <div class="g3">
+    <div class="tile"><h3>Easier weight loss</h3><p>When the liver and lymph are clearer, the body stops holding onto fluid and fat as a buffer.</p></div>
+    <div class="tile"><h3>Wake up feeling well-rested and refreshed</h3><p>A lighter load means less clearing work for your body to do overnight.</p></div>
+    <div class="tile"><h3>Increased energy and vitality</h3><p>Energy is what's left over once your body has finished processing what it doesn't need.</p></div>
+    <div class="tile"><h3>Better digestion and bowel movements</h3><p>Daily elimination is the main exit route. Without it, nothing else clears.</p></div>
+    <div class="tile"><h3>Fewer body aches and pains</h3><p>Less inflammation in the tissues usually means less stiffness and soreness.</p></div></div>
+  <p class="muted">There are fourteen goals on the full checklist. When you sign up you tick the ones that are yours. They're saved into your private health intake alongside your medical details, so your practitioner sees what you're working toward next to every score you record over time.</p>
+  <p><button class="btn" data-nav="start">Choose my goals</button> <button class="btn ghost" data-nav="quiz">See the assessments</button></p>
+  <div id="hydration-goals" style="scroll-margin-top:90px;margin-top:36px"></div><div class="eyebrow">Hydration goals</div><h2>Every cleanse runs on water and minerals</h2><p class="muted">Work through these before anything else. The hydration questionnaire checks where you stand.</p>
+  <div class="g3">
+    <div class="tile"><h3>2&ndash;3 litres of clean water</h3><p>Spread through the day rather than in a few large bursts, so your body can actually use it. Filtered where you can.</p></div>
+    <div class="tile"><h3>Begin with warm water</h3><p>500 ml of warm water with lemon or a pinch of sea salt on waking, before coffee. It wakes up digestion and replaces what you lost overnight.</p></div>
+    <div class="tile"><h3>Add minerals, not just water</h3><p>Sodium, potassium and magnesium carry water into your cells. A pinch of sea salt or an electrolyte blend makes the same glass of water go further.</p></div>
+    <div class="tile"><h3>Match what you lose</h3><p>Add roughly 500 ml for every hour of exercise, hot weather or time in a sauna. Sweat is water plus minerals, so replace both.</p></div>
+    <div class="tile"><h3>Pair every coffee or tea</h3><p>One glass of water alongside each caffeinated drink. You don't have to give coffee up, just stop letting it be your only fluid.</p></div>
+    <div class="tile"><h3>Eat your water</h3><p>Cucumber, celery, courgette, melon, citrus and soups all count. Food-water is absorbed slowly and steadily.</p></div>
+    <div class="tile"><h3>Read your urine</h3><p>Pale straw means well hydrated. Dark amber, or urinating fewer than four times a day, means drink more and add minerals.</p></div>
+    <div class="tile"><h3>Front-load the day</h3><p>Most of your water before late afternoon, tapering 1&ndash;2 hours before bed so hydration doesn't cost you sleep.</p></div></div>
+  <p><button class="btn" data-open="5">Open the hydration questionnaire</button></p>
+  <div class="attn" role="note"><b>Attention</b> These questionnaires are NOT meant to diagnose intoxication, or any ailment or disease. They can alert you if you have frequent symptoms that could indicate a higher degree of toxicity risk. If you have significant symptoms, consult a medical doctor immediately.</div>
+</section>
+<section data-view="quiz" id="v-quiz"></section>
+<section data-view="result" id="v-result"></section>
+
+<section data-view="progress" id="v-progress"></section>
+
+<section data-view="auth" id="v-auth"></section>
+<section data-view="admin" id="v-admin"></section>
+<section data-view="contact" id="v-contact">
+  <div class="panel">
+    <div class="eyebrow">Contact</div>
+    <h2>Ask a question</h2>
+    <p class="muted">Wondering whether a cleanse is right for you, or have a question about something you read here? Write below and it comes straight to me. You can also ask for a call. Educational guidance only, never a substitute for medical care.</p>
+    <form id="lead-form" novalidate>
+      <div class="two">
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-topic">What is this about?</label><select id="f-topic"><option>A general question</option><option>Is a cleanse right for me?</option><option>Something I read on this site</option><option>My assessment results</option><option>I would like a call</option></select></div>
+        <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-pref">Best way to reach you</label>
+          <select id="f-pref"><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+        <div class="field"><label for="f-start">Intended detox start date (optional)</label><input id="f-start" type="date"></div>
+        <div class="field"><label for="f-focus">What matters most to you?</label>
+          <select id="f-focus"><option>Physical detox</option><option>Spiritual detox</option><option>Both physical and spiritual</option><option>Not sure yet</option></select></div>
+      </div>
+      <div class="field"><label for="f-note">Your question or anything you would like the practitioner to know</label><textarea id="f-note" rows="4"></textarea></div>
+      <label class="check"><input type="checkbox" id="f-share" checked><span>Include my questionnaire scores with this request.</span></label>
+      <label class="check"><input type="checkbox" id="f-consent" required><span>I agree to be contacted about wellness education and services. I understand this site provides general information and is not medical advice.</span></label>
+      <div id="form-msg" role="status"></div>
+      <button class="btn" type="submit" id="f-submit">Send question</button>
+      <p class="muted" style="font-size:.88rem;margin-top:12px">Already taken an assessment? <button type="button" class="linkbtn" data-nav="progress">Ask from your results page</button> so your scores travel with the question.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>My Temple Detox</strong>
+  <p>For education and self-awareness only. Nothing here is medical advice, a diagnosis, or a treatment. If you have significant symptoms, consult a medical doctor.</p>
+  <div class="fl"><button data-nav="about">About</button><button data-nav="contact">Contact</button><button data-nav="goals">Goals</button><button data-nav="quiz">Assessments</button><a href="https://mytempledetox.base44.app" target="_blank" rel="noopener">Open the app</a></div>
+  <p>Questionnaire content &copy; TheHealthSciencesAcademy.org, used here as course material.</p>
+</footer>
+</div>
+
+<script>
+const FREQ=["Never","Hardly ever","Sometimes","Repeatedly","Constantly"];
+const S=(s)=>s.split("|");
+const Q=[
+ {key:"metal",title:"Heavy Metal",sub:"Exposure to mercury, lead, arsenic and aluminium",scale:[32,50,81],
+  items:S("Depression|Psychotic episodes|Mental disorientation|Poorer short-term memory|Numbness or tingling|Drowsiness|Brain fog|Restlessness|Irritability|Neuropathy|Difficulty conceiving|Impotence|Decreased libido|Miscarriage|Menstrual irregularities|Tremors or parkinsonism|Low body temperature|Low thyroid function|Cognitive decline|Unexplained fatigue|Nausea|Vomiting|Abdominal pain|Constipation|Metallic taste in mouth|Anaemia|Difficulty breathing|Chest pain or tightness|Gangrene or open sores|Kidney failure|Joint pain or swelling|Lymph node swelling|Decreased vision|Unexplained weight loss|Skin pigmentation changes|Seizures|Inattentiveness|Limited attention span|Slower muscle movement|Muscle twitches or cramps"),
+  follow:S("Do you have amalgam (silver) dental fillings?|Do you often use antacids that contain aluminium?|Do you eat fish frequently?"),
+  note:"Symptoms from different metals often overlap, and exposure to several at once may be more harmful than any single one. If your range is Moderate or Severe and you answered Yes to any follow-up question, consider asking your doctor about testing your mercury, lead, arsenic and aluminium levels."},
+ {key:"chem",title:"Chemical",sub:"Exposure to pesticides, fertilisers, phthalates and additives",scale:[26,40,65],
+  items:S("Depression|Mood swings|Headaches|Insomnia|Tremors or parkinsonism|Seizures|Body pains|Bowel frequency changes|Abdominal cramps|Flu-like symptoms|Decreased coordination|Muscle pain|Joint inflammation|Reaction to chemical fumes|Difficulty with memory|More easily distracted|Low body temperature|Persistent hoarseness|Rashes or hives|Persistent cough|Anaemia|Loss of sense of smell|Difficulty conceiving|Numb/tingling extremities|Miscarriage|Unexplained nausea|Unusual muscle stiffness, spasms or weakness|Loss of balance|Muscle twitches or cramps|Generalised pain all over the body|Persistent fatigue or tiredness|Inattentiveness"),
+  follow:[],
+  note:"Chemical load is a broad issue that usually calls for a wide-ranging detox effort that supports the body's natural detoxification pathways. If your symptoms are severe, a visit to a doctor familiar with chemical toxicity may be in order."},
+ {key:"gi",title:"Gut (GI)",sub:"Your gastrointestinal toxicity load",scale:[24,41,70],
+  items:S("Adverse food reactions|Foul breath|Body odour|Acne breakouts|Dermatitis|Eczema|Psoriasis|Gum infections|Cold sores (oral herpes)|Heartburn (acid reflux)|Loss of appetite|Extreme food cravings|Lethargy or sluggishness|Abdominal pain or cramps|Blood or pus in stools|Nausea or vomiting|Frequent headaches|Depression or low mood|Anxiety or irritability|Bad temper or aggression|Less than one stool per day|Hard-to-pass stool|Daily loose, watery stools|More than 5 stools per day|Indigestion|Burning anus|Lumps around anus|Excessive gas|Very foul smelling gas|Very foul smelling stools|Abdominal bloating|Excessive belching|Skin boils|Coated tongue|Mouth ulcers|Low back pain"),
+  follow:S("Do you use laxatives frequently?|Do you often travel internationally?"),
+  note:"If your range is Moderate or Severe and you answered Yes to either follow-up question, your risk of gastrointestinal toxicity may be higher. Consider talking to your doctor."},
+ {key:"liver",title:"Liver",sub:"Your liver toxicity load",scale:[20,31,53],
+  items:S("Decreased memory|Decreased concentration|Headaches|Dizziness|Extreme thirst|Greasy stools|Tender or painful breasts|Easy bruising|Gallbladder pain or stones|Frequent urination|Excessive chemical sensitivity|Generalised itching|Sudden weight gain|Constipation|Fatigue|Dietary fat intolerance|Adverse food reactions|Abdominal bloating/pain|Excessive gas|Light-coloured stools|Hunger despite being stuffed|Excessive food cravings|Slow healing|Acne breakouts|Jaundice|Diarrhoea"),
+  follow:S("Do you have a history of chemical poisoning?|Do you consume excess amounts of fat and protein?|Do you consume a lot of alcohol or use drugs?|Have you contracted hepatitis at any point in the past?"),
+  note:"A Yes to one or more follow-up questions, together with a Moderate or Severe range, can mean an increased risk of liver toxicity. The liver is an essential organ, so if you think it may be struggling, schedule an appointment with your doctor."},
+ {key:"myco",title:"Fungal / Yeast",sub:"Your probable fungal or yeast load",scale:[30,47,77],
+  items:S("Long-lasting sore throat|Persistent ear infections|Difficulty conceiving|Itchy or swollen inner ears|Low stomach acid|Oral thrush|Excessive flatulence (gas)|Hiccupping or burping|Reflux (heartburn)|Abdominal bloating|Constipation (hard stools)|Obstipation (no stools for several days)|Loose stools or diarrhoea|Nausea or vomiting|Blood or pus in stools|Abdominal cramping|Genital infections|Anal pruritus (itching)|Depression|Athlete's foot or nail fungus|Persistent fatigue|Irritability|Decreased concentration|Headaches|Brain fog|Sinus problems|Bladder/urinary infections|Rashes|Atypical allergic reactions|Difficulty losing weight|Craving sweets or sugar|Craving bread or starches|Sensitivity to chemicals|Feeling intoxicated without drinking|Delusions|Insomnia|General itching|Generalised body pain"),
+  follow:S("Do you use antibiotics frequently?|Do you use stomach acid-reducing medications frequently?|Do you use medicinal steroids frequently?|Do you receive radiation or chemotherapy treatments?|Have you been diagnosed with elevated mercury toxicity in the past?"),
+  note:"If your range is Moderate or Severe and you answered Yes to any follow-up question, your risk of fungal or yeast overload is higher. Things that may help include reducing sugar, replenishing gut flora after antibiotics, strengthening the immune system and supporting liver detoxification, which a detox practitioner can help with. A doctor familiar with yeast and fungal issues can also advise you."},
+{key:"hydro",kind:"habits",title:"Hydration",sub:"Your daily hydration habits",scale:[4,9,15],max:24,per:8,
+ bands:["A few signals","Several signals","Many signals"],
+ levels:["Steady hydration habits","A few hydration signals","Several hydration signals","Many hydration signals"],
+ levelText:["Few of these signs showed up for you. Keep your steady habits going, and retake this in a week or two to follow your trend.","A few of these signs show up now and then. Small, steady changes to your daily habits are a good place to start.","Several of these signs show up for you. Your practitioner can help you build a hydration routine that fits your day.","Many of these signs show up often. Hydration is only one possible reason, so please check in with your healthcare provider if they are new, frequent or worrying."],
+ items:S("How much water do you typically drink each day?|When do you usually drink water?|Dry mouth or thirst|Dark yellow urine|Headaches|Fatigue or low energy|Dry skin|Constipation|Which beverages do you have daily?|How many caffeinated drinks do you have daily?|Alcohol|Exercise and sweating|Electrolyte-rich foods and drinks|What would you most like to improve about your hydration?"),
+ qs:[
+  {t:"single",o:S("Less than 500 mL (2 cups)|500 mL to 1 liter|1 to 2 liters|2 to 3 liters|More than 3 liters")},
+  {t:"multi",o:S("Upon waking|With meals|Between meals|During exercise|Before bed|Only when thirsty")},
+  {t:"freq"},{t:"freq"},{t:"freq"},{t:"freq"},{t:"freq"},{t:"freq"},
+  {t:"multi",other:true,o:S("Water|Mineral water|Herbal tea|Coffee|Black tea|Green tea|Soft drinks / soda|Energy drinks|Fruit juice|Sports drinks|Alcohol")},
+  {t:"single",o:S("None|1 to 2|3 to 4|5 or more")},
+  {t:"single",o:S("Never|Occasionally|1 to 2 times per week|3 to 5 times per week|Daily")},
+  {t:"single",o:S("No|Light activity (1 to 2 days per week)|Moderate activity (3 to 5 days per week)|Heavy activity (6 to 7 days per week)")},
+  {t:"single",o:S("Yes, regularly (such as mineral salts, coconut water, electrolyte drinks, fruits and vegetables)|No|Unsure")},
+  {t:"multi",other:true,o:S("Drink more water consistently|Feel more hydrated through the day|Support steady energy levels|Support comfortable digestion|Feel lighter and more comfortable|Support athletic recovery habits|Support healthy-looking skin|Feel more comfortable day to day")}
+ ],
+ follow:[],
+ note:"These answers describe everyday habits and how often certain signs show up. They are for education and wellness support only and are not a measure of your health."}
+];
+const RED=["Seizures","Psychotic episodes","Kidney failure","Gangrene or open sores","Blood or pus in stools","Jaundice","Chest pain or tightness","Difficulty breathing","Delusions"];
+const LEVELS=["Low indicators","Mild toxicity risk","Moderate toxicity risk","Severe toxicity risk"];
+const LEVEL_TEXT=[
+ "Your total sits below the first range on this scale. A low total does not mean you are in the clear if any single symptom is severe.",
+ "Your symptoms appear at a mild level. Gentle lifestyle support and learning about likely exposure sources are sensible first steps.",
+ "Your symptoms suggest a moderate level of risk. Review the follow-up questions below and consider speaking with a practitioner and your doctor.",
+ "Your symptoms suggest a higher level of risk. Please speak with a medical doctor, and consider contacting a practitioner about next steps."];
+const PER=10;
+const per=q=>q.per||PER;
+const HFREQ=["Never","Rarely","Sometimes","Often","Daily"];
+const oth={};
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function lvName(q,lv){return (q.levels||LEVELS)[lv]}
+function score(q){const a=st.answers[q.key];if(q.kind==="habits")return q.qs.reduce((t,qq,i)=>t+(qq.t==="freq"&&a[i]!=null?a[i]:0),0);return sum(a)}
+function isPageDone(q,from,to){const a=st.answers[q.key];for(let i=from;i<to;i++){if(q.kind==="habits"&&q.qs[i].t==="multi")continue;if(a[i]==null)return false}return true}
+function optsHtml(q,i,a){
+  if(q.kind==="habits"){const qq=q.qs[i];
+    if(qq.t==="freq")return `<div class="opts">${HFREQ.map((f,v)=>`<label><input type="radio" name="q${i}" value="${v}" ${a[i]===v?"checked":""} data-i="${i}"><span>${f}</span></label>`).join("")}</div>`;
+    if(qq.t==="single")return `<div class="vopts">${qq.o.map((t,v)=>`<label><input type="radio" name="q${i}" value="${v}" ${a[i]===v?"checked":""} data-i="${i}"><span>${t}</span></label>`).join("")}</div>`;
+    return `<div class="vopts">${qq.o.map((t,v)=>`<label><input type="checkbox" data-m="${i}" data-v="${v}" ${(a[i]||[]).includes(v)?"checked":""}><span>${t}</span></label>`).join("")}</div>${qq.other?`<input type="text" class="oth" data-oth="${i}" placeholder="Other (optional)" value="${esc(oth[i]||"")}" aria-label="Other, optional">`:""}`;
+  }
+  return `<div class="opts">${FREQ.map((f,v)=>`<label><input type="radio" name="q${i}" value="${v}" ${a[i]===v?"checked":""} data-i="${i}"><span>${f}</span></label>`).join("")}</div>`;
+}
+function refreshQuiz(){const q=Q[st.cur],from=st.page*per(q),to=Math.min(from+per(q),q.items.length),n=st.answers[q.key].filter(v=>v!=null).length;const nx=$("q-next");if(nx)nx.disabled=!isPageDone(q,from,to);const bar=document.querySelector(".progress i");if(bar)bar.style.width=(n/q.items.length*100)+"%"}
+document.addEventListener("change",e=>{
+  const m=e.target.closest("input[data-m]");
+  if(m){const q=Q[st.cur],i=+m.dataset.m,v=+m.dataset.v,a=st.answers[q.key],cur=new Set(a[i]||[]);if(m.checked)cur.add(v);else cur.delete(v);a[i]=[...cur].sort((x,y)=>x-y);refreshQuiz()}
+});
+document.addEventListener("input",e=>{const o=e.target.closest("input[data-oth]");if(o)oth[+o.dataset.oth]=o.value});
+function hydroInsights(q){
+  const a=st.answers[q.key],tips=[],has=(i,v)=>(a[i]||[]).includes(v);
+  if(a[0]!=null&&a[0]<=1)tips.push("Building up your water gradually, for example one extra glass at a time, is an easy place to start.");
+  if(has(1,5))tips.push("Sipping steadily through the day, rather than only when you feel thirsty, is a habit many people find helpful.");
+  if(has(8,6)||has(8,7)||has(8,8)||has(8,9))tips.push("Sweetened drinks are part of your day. Swapping a few for water or herbal tea is a simple step.");
+  if(a[9]===3)tips.push("You have several caffeinated drinks each day. Pairing each one with a glass of water is an easy habit.");
+  if(a[10]>=3)tips.push("Alcohol is part of most of your week. Your practitioner can talk through everyday habits with you.");
+  if(a[12]===1||a[12]===2)tips.push("Fruits, vegetables, coconut water and mineral-rich foods are everyday sources of electrolytes. Your practitioner can suggest ideas.");
+  if(a[11]>=2)tips.push("You are active most days, so steady fluids around exercise may matter for you.");
+  const often=[2,3,4,5,6,7].some(i=>a[i]>=3);
+  return `<h3 style="margin-top:22px">Ideas to explore</h3><ul class="tips">${(tips.length?tips:["Your habits look steady. Keep them up, and retake this in a week or two to follow your trend."]).map(t=>`<li>${t}</li>`).join("")}</ul>${often?`<div class="alert" role="note"><strong>Worth a check-in</strong>Several of these signs happen often for you. They can have many causes, so if they are new, frequent or worrying, please check in with your healthcare provider.</div>`:""}`;
+}
+function hydroDetails(q){const a=st.answers[q.key];return q.items.map((n,i)=>{const qq=q.qs[i],v=a[i];let ans;if(qq.t==="freq")ans=v==null?"":HFREQ[v];else if(qq.t==="single")ans=v==null?"":qq.o[v];else{ans=(v||[]).map(x=>qq.o[x]).join(", ");if(qq.other&&oth[i])ans+=(ans?", ":"")+"Other: "+oth[i]}return {question:n,answer:ans}})}
+
+function maxOf(q){return q.max??q.items.length*4}
+function sum(a){return a.reduce((x,y)=>x+(y==null?0:y),0)}
+function levelOf(q,total){const [a,b,c]=q.scale;return total>=c?3:total>=b?2:total>=a?1:0}
+function redFlags(q,ans){return q.items.filter((n,i)=>RED.includes(n)&&ans[i]!=null&&ans[i]>=2)}
+
+const st={answers:{},follow:{},cur:null,page:0};
+Q.forEach(q=>{st.answers[q.key]=q.items.map(()=>null);st.follow[q.key]=q.follow.map(()=>false)});
+const $=id=>document.getElementById(id);
+const done=q=>q.kind==="habits"?isPageDone(q,0,q.items.length):st.answers[q.key].every(v=>v!=null);
+const started=q=>st.answers[q.key].some(v=>v!=null);
+function show(v){document.querySelectorAll("[data-view]").forEach(e=>e.classList.toggle("show",e.dataset.view===v));window.scrollTo({top:0})}
+
+/* Small image at the top of each assessment card: set img to a photo address. Leave empty for the colored placeholder. */
+const CARDIMG={
+ metal:{img:"https://shanelv.com/MTD/IMGS/Tiles/MTD-HeavyMetalToxicity.png",bg:"linear-gradient(135deg,#55672f,#8a9b5a)"},
+ chem:{img:"https://shanelv.com/MTD/IMGS/Tiles/MTD-ChemicalToxicity.png",bg:"linear-gradient(135deg,#8a6420,#d9b66e)"},
+ gi:{img:"https://shanelv.com/MTD/IMGS/Tiles/MTD-GutHealth.png",bg:"linear-gradient(135deg,#3f4d22,#7a8f4a)"},
+ liver:{img:"https://shanelv.com/MTD/IMGS/Tiles/MTD-LiverDetox.png",bg:"linear-gradient(135deg,#a47c2e,#e3cf94)"},
+ myco:{img:"https://shanelv.com/MTD/IMGS/Tiles/MTD-MycologicalToxicity.png",bg:"linear-gradient(135deg,#66763a,#b9c58a)"},
+ hydro:{img:"https://shanelv.com/MTD/IMGS/Tiles/MTD-Hydration.png",bg:"linear-gradient(135deg,#6b5319,#c9a24a)"}};
+const CDESC={
+ metal:"Symptoms linked primarily to mercury, lead, arsenic and aluminium. Overlapping metals can compound one another.",
+ chem:"Pesticides, fertilisers, phthalates and food additives can show up as many different symptoms.",
+ gi:"Digestive, skin and mood symptoms that can point to a heavier load in your gut.",
+ liver:"Symptoms related to how hard your liver may be working to clear what you're exposed to.",
+ myco:"Probable fungal or yeast toxicity levels, from gut and sinus symptoms to cravings and brain fog.",
+ hydro:"Water, minerals and how well your body moves fluid \u2014 the foundation every cleanse runs on."};
+const CFULL={metal:"Heavy Metal Toxicity",chem:"Chemical Toxicity",gi:"GI Toxicity",liver:"Liver Toxicity",myco:"Mycological Toxicity",hydro:"Hydration"};
+Q.forEach(q=>{q.full=CFULL[q.key]});
+function renderHome(){
+  $("cards").innerHTML=Q.map((q,i)=>{
+    const d=done(q),tot=score(q),lv=levelOf(q,tot);
+    const ci=CARDIMG[q.key]||{};
+    return `<div class="card"><div class="cimg" style="${ci.img?`background-image:url('${esc(ci.img)}')`:`background:${ci.bg}`}"><span class="num">${i+1}</span>${ci.img?"":`<span class="ph2">Image ${i+1} goes here</span>`}</div><div class="cb"><h3>${q.full||q.title}</h3><p>${CDESC[q.key]||q.sub}</p>
+    <div class="row">${d?`<span class="badge l${lv}">${lvName(q,lv)}</span>`:`<span class="muted" style="font-size:.85rem">${started(q)?"In progress":"About 4 minutes"}</span>`}
+    <button class="btn ${d?"ghost":""}" data-open="${i}">${d?"View result":started(q)?"Continue":"Start"}</button></div></div></div>`}).join("");
+  const all=Q.some(done);
+  $("overall-panel").hidden=!all;
+  if(all)$("overall-table").innerHTML=`<tr><th>Questionnaire</th><th>Score</th><th>Level</th></tr>`+Q.map(q=>{const t=score(q);const lv=levelOf(q,t);return done(q)?`<tr><td>${q.title}</td><td>${t} / ${maxOf(q)}</td><td><span class="badge l${lv}">${lvName(q,lv)}</span></td></tr>`:`<tr><td>${q.title}</td><td colspan="2" class="muted">Not taken yet</td></tr>`}).join("");
+}
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");
+  if(o){openQ(+o.dataset.open)}
+});
+function openQ(i){
+  const q=Q[i];st.cur=i;
+  if(done(q)){renderResult();show("result")}else{
+    const first=st.answers[q.key].findIndex(v=>v==null);st.page=Math.floor(first/per(q));renderQuiz();show("quiz")}
+}
+const GLOSS={
+"Depression":"Ongoing low mood, loss of interest or hopelessness that lasts more than a few days.",
+"Depression or low mood":"Ongoing low mood, loss of interest or hopelessness that lasts more than a few days.",
+"Psychotic episodes":"Times of losing touch with reality, such as seeing or hearing things that are not there. Needs prompt medical attention.",
+"Mental disorientation":"Feeling confused about where you are, what day it is or what is happening around you.",
+"Poorer short-term memory":"Trouble remembering recent things, like conversations or where you put items.",
+"Numbness or tingling":"Loss of feeling, or a pins-and-needles sensation, often in hands or feet.",
+"Numb/tingling extremities":"Loss of feeling, or pins and needles, in hands, feet, fingers or toes.",
+"Drowsiness":"Feeling unusually sleepy during the day.",
+"Brain fog":"A cloudy, slow feeling in thinking, with trouble focusing or finding words.",
+"Restlessness":"Feeling unable to settle or relax, with a need to keep moving.",
+"Irritability":"Becoming annoyed or short-tempered more easily than usual.",
+"Neuropathy":"Nerve problems, usually in the hands and feet, that cause tingling, burning, numbness or weakness.",
+"Difficulty conceiving":"Trouble getting pregnant after a year or more of trying.",
+"Impotence":"Difficulty getting or keeping an erection (also called erectile dysfunction).",
+"Decreased libido":"A lower than usual interest in sex.",
+"Miscarriage":"Loss of a pregnancy before 20 weeks.",
+"Menstrual irregularities":"Periods that are unusually early, late, missed, heavy or painful.",
+"Tremors or parkinsonism":"Shaking you cannot control, or Parkinson's-like signs such as stiffness and slowed movement.",
+"Low body temperature":"Often feeling cold, or a body temperature that runs lower than usual.",
+"Low thyroid function":"An underactive thyroid gland, which can cause tiredness, weight gain and feeling cold. Confirmed with a blood test.",
+"Cognitive decline":"A noticeable drop in thinking skills such as memory, reasoning or judgment.",
+"Unexplained fatigue":"Deep tiredness that rest does not fix and that has no clear cause.",
+"Nausea":"Feeling sick to your stomach, with or without vomiting.",
+"Vomiting":"Throwing up.",
+"Abdominal pain":"Pain anywhere in the belly area.",
+"Constipation":"Fewer bowel movements than usual, or stools that are hard and difficult to pass.",
+"Metallic taste in mouth":"A taste like coins or metal that is present without eating or drinking anything.",
+"Anaemia":"Too few healthy red blood cells, which can cause tiredness, pale skin and breathlessness. Confirmed with a blood test.",
+"Difficulty breathing":"Shortness of breath or feeling unable to get enough air. Seek medical care if it is sudden or severe.",
+"Chest pain or tightness":"Pressure, squeezing or pain in the chest. Seek urgent medical care if it is sudden or severe.",
+"Gangrene or open sores":"Dead tissue that turns dark or black, or wounds that stay open. Needs medical attention.",
+"Kidney failure":"Kidneys that no longer filter waste well. Diagnosed by a doctor with tests.",
+"Joint pain or swelling":"Aching, stiffness or puffiness in one or more joints.",
+"Lymph node swelling":"Tender or enlarged lumps in the neck, armpits or groin.",
+"Decreased vision":"Blurry or weaker eyesight than before.",
+"Unexplained weight loss":"Losing weight without trying, through diet or exercise changes.",
+"Skin pigmentation changes":"Patches of skin getting darker or lighter than the surrounding skin.",
+"Seizures":"Sudden bursts of abnormal brain activity that can cause shaking or loss of awareness. Needs medical attention.",
+"Inattentiveness":"Difficulty paying attention or staying on a task.",
+"Limited attention span":"Only being able to concentrate for a short time.",
+"Slower muscle movement":"Movements that feel slow, stiff or sluggish.",
+"Muscle twitches or cramps":"Small involuntary muscle flickers, or sudden painful tightening of a muscle.",
+"Mood swings":"Quick shifts between feeling happy, sad or irritable with no clear trigger.",
+"Headaches":"Pain or pressure in the head.",
+"Frequent headaches":"Pain or pressure in the head that comes often.",
+"Insomnia":"Trouble falling asleep, staying asleep or waking too early.",
+"Body pains":"Aches felt in different parts of the body.",
+"Bowel frequency changes":"Going to the toilet noticeably more or less often than your normal pattern.",
+"Abdominal cramps":"Tight, squeezing pains in the belly.",
+"Abdominal pain or cramps":"Pain or tight squeezing in the belly.",
+"Abdominal cramping":"Tight, squeezing pains in the belly.",
+"Flu-like symptoms":"Body aches, chills, tiredness or low fever without having the flu.",
+"Decreased coordination":"Clumsiness, or trouble with balance and smooth movements.",
+"Muscle pain":"Soreness or aching in the muscles.",
+"Joint inflammation":"Heat, swelling and pain in a joint.",
+"Reaction to chemical fumes":"Headache, nausea, cough or dizziness around perfumes, cleaners, paint or exhaust.",
+"Difficulty with memory":"Trouble remembering things you would normally recall.",
+"More easily distracted":"Finding it harder to stay focused on one thing.",
+"Persistent hoarseness":"A rough or weak voice that lasts for weeks.",
+"Rashes or hives":"Red, itchy or bumpy patches of skin. Hives are raised welts that come and go.",
+"Rashes":"Red, itchy or bumpy patches of skin.",
+"Persistent cough":"A cough that lasts more than a few weeks.",
+"Loss of sense of smell":"Not being able to smell, or smelling much less than before.",
+"Unexplained nausea":"Feeling sick to your stomach with no clear cause.",
+"Nausea or vomiting":"Feeling sick to your stomach, or throwing up.",
+"Unusual muscle stiffness, spasms or weakness":"Muscles that feel tight, tighten suddenly, or lack strength.",
+"Loss of balance":"Feeling unsteady or likely to fall.",
+"Generalised pain all over the body":"Aching or soreness felt throughout the body rather than in one spot.",
+"Generalised body pain":"Aching or soreness felt throughout the body rather than in one spot.",
+"Persistent fatigue or tiredness":"Tiredness that lasts for weeks and does not improve with rest.",
+"Persistent fatigue":"Tiredness that lasts for weeks and does not improve with rest.",
+"Fatigue":"Tiredness or low energy that makes daily tasks harder.",
+"Adverse food reactions":"Bloating, rashes, stomach upset or other symptoms after eating certain foods.",
+"Foul breath":"Bad breath that does not go away with brushing.",
+"Body odour":"Stronger than usual body smell.",
+"Acne breakouts":"Pimples or blocked pores on the face, chest or back.",
+"Dermatitis":"Inflamed, itchy, red or flaky skin.",
+"Eczema":"Dry, itchy, inflamed patches of skin that come and go.",
+"Psoriasis":"Raised, scaly, red or silvery patches of skin.",
+"Gum infections":"Red, swollen or bleeding gums, sometimes with pus.",
+"Cold sores (oral herpes)":"Small blisters on or around the lips caused by the herpes simplex virus.",
+"Heartburn (acid reflux)":"A burning feeling in the chest or throat from stomach acid coming up.",
+"Reflux (heartburn)":"A burning feeling in the chest or throat from stomach acid coming up.",
+"Loss of appetite":"Not feeling hungry, or not wanting to eat.",
+"Extreme food cravings":"Very strong urges to eat certain foods.",
+"Excessive food cravings":"Very strong urges to eat certain foods.",
+"Lethargy or sluggishness":"Feeling slow, heavy and low on energy.",
+"Blood or pus in stools":"Red or black blood, or a discharge, in bowel movements. See a doctor promptly.",
+"Anxiety or irritability":"Feeling worried, tense or easily annoyed.",
+"Bad temper or aggression":"Angry outbursts or hostile behaviour that feel out of character.",
+"Less than one stool per day":"Not having a bowel movement every day.",
+"Hard-to-pass stool":"Stools that are dry, hard or painful to push out.",
+"Daily loose, watery stools":"Soft or liquid bowel movements happening every day.",
+"More than 5 stools per day":"Needing to go to the toilet more than five times in a day.",
+"Indigestion":"Discomfort, fullness or burning in the upper belly after eating.",
+"Burning anus":"A burning feeling around the anus, especially during or after a bowel movement.",
+"Lumps around anus":"Swollen bumps near the anus, such as haemorrhoids (piles).",
+"Excessive gas":"Passing wind far more often than usual.",
+"Very foul smelling gas":"Wind with an unusually strong smell.",
+"Very foul smelling stools":"Bowel movements with an unusually strong smell.",
+"Abdominal bloating":"A tight, swollen or full feeling in the belly.",
+"Abdominal bloating/pain":"A swollen, full or painful feeling in the belly.",
+"Excessive belching":"Burping much more often than usual.",
+"Skin boils":"Painful, pus-filled lumps under the skin.",
+"Coated tongue":"A white or yellow film on the tongue.",
+"Mouth ulcers":"Small painful sores inside the mouth.",
+"Low back pain":"Aching or stiffness in the lower back.",
+"Decreased memory":"Trouble remembering things you would normally recall.",
+"Decreased concentration":"Finding it hard to focus on a task.",
+"Dizziness":"Feeling lightheaded, spinning or unsteady.",
+"Extreme thirst":"Being very thirsty even after drinking.",
+"Greasy stools":"Stools that look oily, float or are hard to flush.",
+"Tender or painful breasts":"Soreness or sensitivity in the breasts.",
+"Easy bruising":"Bruises appearing from minor bumps, or without a known cause.",
+"Gallbladder pain or stones":"Pain in the upper right belly, or hardened deposits in the gallbladder, which sits under the liver.",
+"Frequent urination":"Needing to pass urine more often than usual.",
+"Excessive chemical sensitivity":"Strong reactions to smells, cleaning products, perfumes or other chemicals.",
+"Sensitivity to chemicals":"Strong reactions to smells, cleaning products, perfumes or other chemicals.",
+"Generalised itching":"Itching felt all over the body with no visible rash.",
+"General itching":"Itching felt all over the body with no visible rash.",
+"Sudden weight gain":"Putting on weight quickly without a change in eating or activity.",
+"Dietary fat intolerance":"Feeling unwell, bloated or nauseated after eating fatty foods.",
+"Excessive gas ":"Passing wind far more often than usual.",
+"Light-coloured stools":"Pale, clay-coloured or whitish bowel movements.",
+"Hunger despite being stuffed":"Still feeling hungry right after a full meal.",
+"Slow healing":"Cuts, scrapes or bruises that take much longer than usual to heal.",
+"Jaundice":"Yellowing of the skin or the whites of the eyes. See a doctor promptly.",
+"Diarrhoea":"Loose, watery stools, often more frequent than usual.",
+"Long-lasting sore throat":"A sore throat that lasts for weeks.",
+"Persistent ear infections":"Ear infections that keep coming back.",
+"Itchy or swollen inner ears":"Itching, irritation or swelling deep in the ear canal.",
+"Low stomach acid":"Less acid in the stomach than normal, which can affect digestion. Needs testing to confirm.",
+"Oral thrush":"A creamy white coating in the mouth caused by a yeast called Candida.",
+"Excessive flatulence (gas)":"Passing wind far more often than usual.",
+"Hiccupping or burping":"Frequent hiccups or belching.",
+"Constipation (hard stools)":"Hard, dry stools that are difficult to pass.",
+"Obstipation (no stools for several days)":"Severe constipation where you pass no stool, and sometimes no wind, for several days.",
+"Loose stools or diarrhoea":"Soft or watery stools, often more frequent than usual.",
+"Genital infections":"Itching, discharge or soreness in the genital area, such as yeast infections.",
+"Anal pruritus (itching)":"Itching around the anus.",
+"Athlete's foot or nail fungus":"Itchy, flaky skin between the toes, or thick, discoloured nails, caused by fungus.",
+"Sinus problems":"Congestion, pressure or pain around the nose, cheeks and forehead.",
+"Bladder/urinary infections":"Burning when you pass urine, or a frequent urge to go.",
+"Atypical allergic reactions":"Allergy-like symptoms that do not fit your usual pattern or triggers.",
+"Difficulty losing weight":"Weight that does not come down despite diet and exercise.",
+"Craving sweets or sugar":"Strong urges to eat sugary foods.",
+"Craving bread or starches":"Strong urges to eat bread, pasta or other starchy foods.",
+"Feeling intoxicated without drinking":"Feeling drunk, dizzy or foggy when you have not had any alcohol.",
+"Dry mouth or thirst":"A dry, sticky feeling in the mouth, or feeling thirsty more often than usual.",
+"Dark yellow urine":"Urine that looks deep yellow or amber instead of pale.",
+"Fatigue or low energy":"Tiredness or low energy that makes daily tasks harder.",
+"Dry skin":"Skin that feels tight, rough or flaky.",
+"Delusions":"Strong beliefs that are not based in reality. Needs prompt medical attention."};
+function infoBtn(n,i){return GLOSS[n]?`<button type="button" class="info" data-gloss="${i}" aria-expanded="false" aria-controls="d${i}" aria-label="What does ${n.replace(/"/g,"")} mean?">i</button>`:""}
+function defP(n,i){return GLOSS[n]?`<p class="def" id="d${i}" hidden>${GLOSS[n]}</p>`:""}
+document.addEventListener("click",e=>{const b=e.target.closest("button.info");if(!b)return;const p=document.getElementById("d"+b.dataset.gloss);const open=p.hidden;p.hidden=!open;b.setAttribute("aria-expanded",open)});
+function renderQuiz(){
+  const q=Q[st.cur],a=st.answers[q.key],pages=Math.ceil(q.items.length/per(q)),from=st.page*per(q),to=Math.min(from+per(q),q.items.length);
+  const answered=a.filter(v=>v!=null).length,pageDone=isPageDone(q,from,to);
+  $("v-quiz").innerHTML=`<div class="panel"><div class="eyebrow">Questionnaire ${st.cur+1} of ${Q.length} &middot; Page ${st.page+1} of ${pages}</div>
+  <h2>${q.title} questionnaire</h2><p class="muted">${q.kind==="habits"?"Answer each question about your everyday habits.":"How often do you experience each symptom?"}</p>
+  <div class="progress" role="progressbar" aria-valuenow="${answered}" aria-valuemax="${q.items.length}"><i style="width:${answered/q.items.length*100}%"></i></div>
+  ${q.items.slice(from,to).map((n,k)=>{const i=from+k;return `<fieldset class="q" style="border:0;border-top:1px solid var(--line);margin:0;padding:14px 0;min-width:0"><legend class="name" style="padding:0">${n}${infoBtn(n,i)}</legend>${defP(n,i)}${optsHtml(q,i,a)}</fieldset>`}).join("")}
+  <div class="nav"><button class="btn ghost" id="q-back">${st.page===0?"Back to overview":"Previous page"}</button>
+  <button class="btn" id="q-next" ${pageDone?"":"disabled"}>${st.page===pages-1?"See my result":"Next page"}</button></div></div>`;
+}
+document.addEventListener("change",e=>{
+  const r=e.target.closest("input[data-i]");
+  if(r){const q=Q[st.cur];st.answers[q.key][+r.dataset.i]=+r.value;
+    const from=st.page*per(q),to=Math.min(from+per(q),q.items.length);
+    $("q-next").disabled=!isPageDone(q,from,to);
+    const n=st.answers[q.key].filter(v=>v!=null).length;
+    document.querySelector(".progress i").style.width=(n/q.items.length*100)+"%";}
+  const f=e.target.closest("input[data-f]");
+  if(f){st.follow[Q[st.cur].key][+f.dataset.f]=f.checked}
+});
+document.addEventListener("click",e=>{
+  if(e.target.id==="q-back"){if(st.page===0){renderHome();show("home")}else{st.page--;renderQuiz();window.scrollTo({top:0})}}
+  if(e.target.id==="q-next"){const q=Q[st.cur];if(st.page<Math.ceil(q.items.length/per(q))-1){st.page++;renderQuiz();window.scrollTo({top:0})}else{saveEntry(q);renderResult();show("result")}}
+});
+function renderResult(){
+  const q=Q[st.cur],a=st.answers[q.key],tot=score(q),lv=levelOf(q,tot),flags=redFlags(q,a),[x,y,z]=q.scale,bl=q.bands||["Mild","Moderate","Severe"];
+  const nxt=Q.findIndex((qq,i)=>!done(qq)&&i!==st.cur);
+  $("v-result").innerHTML=`<div class="panel"><div class="eyebrow">${q.title} questionnaire</div>
+  <h2>${lvName(q,lv)}</h2><p class="muted" style="font-size:1.1rem">Your total: <b style="color:var(--fg)">${tot}</b> out of ${maxOf(q)}</p>
+  <div class="scale" aria-hidden="true"><div class="a ${lv===1?"on":""}">${bl[0]} ${x}&ndash;${y-1}</div><div class="b ${lv===2?"on":""}">${bl[1]} ${y}&ndash;${z-1}</div><div class="c ${lv===3?"on":""}">${bl[2]} ${z}+</div></div>
+  <p class="muted" style="font-size:.85rem">${lv===0&&q.kind!=="habits"?`Totals under ${x} fall below the first range.`:""}</p>
+  <p>${(q.levelText||LEVEL_TEXT)[lv]}</p>${q.kind==="habits"?hydroInsights(q):""}
+  ${flags.length?`<div class="alert" role="alert"><strong>Some of your answers deserve medical attention</strong>You reported ${flags.map(s=>s.toLowerCase()).join(", ")} at a level of Sometimes or more. These can have many causes, some of them urgent. Please contact a medical doctor, regardless of your total score.</div>`:""}
+  ${(lv>=2&&q.follow.length)?`<h3 style="margin-top:22px">A few more questions</h3><div class="fu">${q.follow.map((t,i)=>`<label><input type="checkbox" data-f="${i}" ${st.follow[q.key][i]?"checked":""}><span>${t}</span></label>`).join("")}</div>`:""}
+  ${lv>=2?`<div class="ok" style="margin-top:16px">${q.note}</div>`:`<p class="muted">${q.note}</p>`}
+  <div class="nav"><button class="btn ghost" id="r-home">Back to overview</button><button class="btn ghost" id="r-redo">Retake this one</button>
+  ${nxt>=0?`<button class="btn" id="r-next" data-n="${nxt}">Next questionnaire</button>`:`<button class="btn" id="r-contact">Ask a practitioner to contact me</button>`}</div></div>`;
+}
+document.addEventListener("click",e=>{
+  const id=e.target.id;
+  if(id==="r-home"){renderHome();show("home")}
+  if(id==="r-redo"){const q=Q[st.cur];st.answers[q.key]=q.items.map(()=>null);st.follow[q.key]=q.follow.map(()=>false);st.page=0;renderQuiz();show("quiz")}
+  if(id==="r-next"){openQ(+e.target.dataset.n)}
+  if(id==="r-contact"||id==="overall-contact"||id==="contact-top"){show("contact");$("form-msg").innerHTML=""}
+  if(id==="home-btn"){renderHome();show("home")}
+  if(id==="start-first"){const i=Q.findIndex(q=>!done(q));openQ(i<0?0:i)}
+});
+
+function summary(){return Q.filter(done).map(q=>{const t=score(q);return {questionnaire:q.title,score:t,max:maxOf(q),level:lvName(q,levelOf(q,t)),redFlags:redFlags(q,st.answers[q.key]),followUpYes:q.follow.filter((_,i)=>st.follow[q.key][i]),...(q.kind==="habits"?{details:hydroDetails(q)}:{})}})}
+/* ---------- progress tracking ---------- */
+const HK="mtd_history_v1";
+function loadH(){try{return JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){return[]}}
+function saveH(a){try{localStorage.setItem(HK,JSON.stringify(a))}catch(e){}}
+function saveEntry(q){if(sb&&me){saveAssessment(q)}else{const h=loadH();h.push({k:q.key,t:new Date().toISOString(),s:score(q)});saveH(h)}}
+let sample=false;
+function sampleH(){const shape={metal:[88,79,70,61,52,45],chem:[70,63,58,47,41,36],gi:[75,68,59,52,44,38],liver:[56,50,44,37,31,27],myco:[82,74,66,58,49,43],hydro:[17,15,13,10,8,7]};const base=Date.now()-5*7*864e5,out=[];for(const k in shape)shape[k].forEach((s,i)=>out.push({k,t:new Date(base+i*7*864e5).toISOString(),s}));return out}
+function fmtD(t){return new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+function lineChart(q,pts){
+  const W=320,H=180,l=34,r=12,t=12,b=26,max=maxOf(q),[a,m,c]=q.scale;
+  const y=s=>t+(1-s/max)*(H-t-b),x=i=>l+(pts.length===1?(W-l-r)/2:i*(W-l-r)/(pts.length-1));
+  const band=(lo,hi,fill,op)=>`<rect x="${l}" y="${y(hi)}" width="${W-l-r}" height="${y(lo)-y(hi)}" fill="${fill}" opacity="${op}"/>`;
+  const path=pts.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p.s).toFixed(1)).join(" ");
+  const last=pts[pts.length-1];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${q.title} scores over time, from ${pts[0].s} to ${last.s} out of ${max}">
+  ${band(0,a,"var(--sage-soft)",.9)}${band(a,m,"var(--mild)",.4)}${band(m,c,"var(--mod)",.35)}${band(c,max,"var(--sev)",.3)}
+  ${[a,m,c].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${l-5}" y="${y(v)+3}" text-anchor="end">${v}</text>`).join("")}
+  <text x="${l-5}" y="${y(0)+3}" text-anchor="end">0</text><text x="${l-5}" y="${y(max)+8}" text-anchor="end">${max}</text>
+  <path d="${path}" fill="none" stroke="var(--sage)" stroke-width="2.5" stroke-linejoin="round"/>
+  ${pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.s)}" r="4" fill="var(--surface)" stroke="var(--sage)" stroke-width="2.5"/>`).join("")}
+  <text class="val" x="${x(pts.length-1)}" y="${y(last.s)-9}" text-anchor="${pts.length>1?"end":"middle"}">${last.s}</text>
+  <text x="${l}" y="${H-8}" text-anchor="start">${fmtD(pts[0].t)}</text>${pts.length>1?`<text x="${W-r}" y="${H-8}" text-anchor="end">${fmtD(last.t)}</text>`:""}</svg>`;
+}
+function barChart(rows){
+  const W=560,H=230,l=40,r=10,t=14,b=34,gw=(W-l-r)/rows.length,bw=Math.min(34,gw/3);
+  const y=p=>t+(1-p/100)*(H-t-b);
+  const grid=[0,25,50,75,100].map(p=>`<line x1="${l}" x2="${W-r}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${l-6}" y="${y(p)+3}" text-anchor="end">${p}%</text>`).join("");
+  const bars=rows.map((rw,i)=>{const cx=l+gw*i+gw/2,single=rw.first===rw.last&&rw.n===1;
+    const f=rw.first/rw.max*100,la=rw.last/rw.max*100;
+    return `${single?"":`<rect x="${cx-bw-2}" y="${y(f)}" width="${bw}" height="${y(0)-y(f)}" rx="3" fill="var(--muted)" opacity=".5"/>`}
+    <rect x="${single?cx-bw/2:cx+2}" y="${y(la)}" width="${bw}" height="${y(0)-y(la)}" rx="3" fill="var(--sage)"/>
+    <text class="val" x="${single?cx:cx+2+bw/2}" y="${y(la)-4}" text-anchor="middle">${rw.last}</text>
+    ${single?"":`<text x="${cx-bw/2-2}" y="${y(f)-4}" text-anchor="middle">${rw.first}</text>`}
+    <text x="${cx}" y="${H-12}" text-anchor="middle">${rw.title}</text>`}).join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="First and latest score for each questionnaire, as a percentage of the maximum score">${grid}${bars}</svg>`;
+}
+function renderProgress(){
+  const h=sample?sampleH():(sb&&me?(remoteH||[]):loadH());
+  const by={};Q.forEach(q=>by[q.key]=h.filter(e=>e.k===q.key).sort((p,q2)=>p.t<q2.t?-1:1));
+  let html=`<div class="panel"><div class="eyebrow">Your progress</div><h2>Scores over time</h2>${authNote()}
+  <p class="muted">Each time you finish a questionnaire, the score is saved here, so you can see how it changes from week to week. Retake a questionnaire to add a new point. A lower score means fewer or less frequent symptoms. Charts show symptom scores only and do not measure any treatment.</p>
+  <label class="check"><input type="checkbox" id="sample-toggle" ${sample?"checked":""}><span>Show example data (made-up scores, not your results)</span></label>`;
+  if(sample)html+=`<div class="ok">Example data. These scores are invented to show how your charts will look.</div>`;
+  if(!h.length){html+=`<div class="ok" style="margin-top:12px">No saved results yet. Complete a questionnaire to start your chart, or switch on example data to preview.</div><p style="margin-top:16px"><button class="btn" id="back-home">Take a questionnaire</button></p>`}
+  else{
+    html+=`<div class="legend" style="margin-top:14px"><span><i style="background:var(--sage-soft);border:1px solid var(--line)"></i>Below Mild</span><span><i style="background:var(--mild)"></i>Mild range</span><span><i style="background:var(--mod)"></i>Moderate range</span><span><i style="background:var(--sev)"></i>Severe range</span></div><div class="cgrid">`;
+    html+=Q.map(q=>{const p=by[q.key];if(!p.length)return `<div class="chartcard"><h3>${q.title}</h3><p class="muted" style="margin:6px 0 0;font-size:.9rem">Not taken yet. <button class="btn ghost" style="padding:.3em 1em;margin-left:6px" data-open="${Q.indexOf(q)}" id="pg-open-${q.key}">Begin</button></p></div>`;
+      const lv=levelOf(q,p[p.length-1].s);
+      return `<div class="chartcard"><h3>${q.title}</h3><p class="muted" style="margin:0 0 6px;font-size:.88rem">${p.length>1?`First ${p[0].s} &middot; Latest ${p[p.length-1].s}`:`Latest ${p[0].s}`} &middot; <span class="badge l${lv}">${lvName(q,lv)}</span></p>${lineChart(q,p)}</div>`}).join("");
+    html+=`</div><h3>First check vs. latest check</h3><p class="muted" style="margin:4px 0 8px;font-size:.9rem">Each score as a percentage of the most it could be, so all six questionnaires can sit side by side.</p>
+    <div class="legend"><span><i style="background:var(--muted);opacity:.5"></i>First check</span><span><i style="background:var(--sage)"></i>Latest check</span></div>
+    <div class="chartcard" style="margin-top:8px">${barChart(Q.filter(q=>by[q.key].length).map(q=>{const p=by[q.key];return {title:q.title.split(" ")[0],first:p[0].s,last:p[p.length-1].s,max:maxOf(q),n:p.length}}))}</div>`;
+  }
+  html+=`<p class="muted" style="font-size:.85rem;margin-top:14px">${me?"Your results are saved to your account.":"You are not logged in, so your history is kept only in this browser on this device. Log in to save it to your account."}</p></div>
+  <div class="panel"><div class="eyebrow">Weekly check-in</div><h2>Get one gentle reminder each week</h2>
+  <p class="muted">One short email a week to nudge you to take your check-in. It never includes your scores or results.</p>
+  <form id="rem-form" novalidate><div class="two"><div class="field"><label for="r-email">Email</label><input id="r-email" type="email" autocomplete="email"></div>
+  <div class="field"><label for="r-day">Day of the week</label><select id="r-day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div></div>
+  <label class="check"><input type="checkbox" id="r-consent"><span>Yes, send me one reminder email each week. I can unsubscribe at any time using the link in the email.</span></label>
+  <div id="rem-msg" role="status"></div><button class="btn" type="submit">Turn on weekly reminder</button></form>
+  <h3 style="margin-top:26px">What the email looks like</h3>
+  <div class="mail"><p style="margin:0 0 8px"><b>Subject:</b> Your weekly check-in from My Temple Detox</p><p style="margin:0 0 8px">Hello, a gentle reminder to take a few minutes for this week's check-in. Small, steady steps add up.</p><p style="margin:0 0 8px"><b style="color:var(--sage)">[ Open my check-in ]</b></p><p class="muted" style="margin:0;font-size:.8rem">You are receiving this because you chose weekly reminders. Unsubscribe any time. [Practice mailing address]</p></div></div>`;
+  $("v-progress").innerHTML=html;
+}
+document.addEventListener("click",e=>{
+  const id=e.target.id;
+  if(id==="nav-progress"){renderProgress();show("progress")}
+  if(id==="back-home"){renderHome();show("home")}
+});
+document.addEventListener("change",e=>{if(e.target.id==="sample-toggle"){sample=e.target.checked;renderProgress()}});
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="rem-form")return;
+  e.preventDefault();
+  const msg=$("rem-msg"),email=$("r-email").value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){msg.innerHTML='<div class="alert">Please enter a valid email address.</div>';return}
+  if(!$("r-consent").checked){msg.innerHTML='<div class="alert">Please tick the box to confirm you want weekly reminders.</div>';return}
+  let saved=false;
+  try{const db=await window.claude?.use("db"),user=await window.claude?.use("user");if(db&&user){const uid=await user.id();await db.collection("reminders").doc(String(uid)).set({email,day:$("r-day").value,active:true,optedInAt:new Date().toISOString()});saved=true}}catch(err){}
+  msg.innerHTML=saved?`<div class="ok">Thank you. Your weekly reminder is on, and it will arrive on ${$("r-day").value}s.</div>`:'<div class="alert">Prototype notice: this preview cannot send emails yet. In the live app, your reminder is saved and one email goes out each week.</div>';
+});
+/* ---------- nav and slideshow ----------
+   To use your own photos: put each image's web address in the img field of the slides below.
+   Leave img empty to show the colored placeholder. */
+const SLIDES=[
+ {img:"http://www.shanelv.com/MTD/IMGS/MTD-Rotator-Questionnaires.png", bg:"linear-gradient(135deg,#55672f,#8a9b5a)",title:"Understand what your body may be telling you",text:"Six short questionnaires give you a clear, friendly snapshot in minutes.",cta:"Start a questionnaire", nav:"quiz"},
+ {img:"http://www.shanelv.com/MTD/IMGS/MTD-Rotator-Simple-Habits.png",bg:"linear-gradient(135deg,#8a6420,#d9b66e)",title:"Nurture it with simple, steady habits",text:"Learn everyday habits around food, water and rest, at your own pace.",cta:"Why My Temple Detox?",nav:"why"},
+ {img:"http://www.shanelv.com/MTD/IMGS/MTD-RotatorRenew-Energy-Naturally.png",bg:"linear-gradient(135deg,#3f4d22,#7a8f4a)",title:"Renew your energy, one week at a time",text:"Retake your check-ins and watch your progress chart grow.",cta:"See my progress",nav:"progress"},
+ {img:"http://www.shanelv.com/MTD/IMGS/MTD-Rotator-Simple-Habits.png",bg:"linear-gradient(135deg,#a47c2e,#e3cf94)",title:"Hydration habits made easy",text:"Look at how you drink, eat and move, and get ideas to explore.",cta:"Try the hydration check",nav:"quiz"},
+ {img:"http://www.shanelv.com/MTD/IMGS/MTD-Rotator-NotAlone.png",bg:"linear-gradient(135deg,#66763a,#b9c58a)",title:"You are not doing this alone",text:"A warm community and a practitioner who listens.",cta:"Talk to a practitioner",nav:"contact"},
+ {img:"http://www.shanelv.com/MTD/IMGS/MTD-Rotator-Wellness-Check.png",bg:"linear-gradient(135deg,#6b5319,#c9a24a)",title:"Begin with a gentle check-in",text:"No pressure and no diagnosis. Just insight to help you take the next step.",cta:"Get started",nav:"quiz"}
+];
+let si=0,playing=!window.matchMedia("(prefers-reduced-motion:reduce)").matches,timer=null,hoverPause=false;
+function buildSlider(){
+  $("slides").innerHTML=SLIDES.map((sl,i)=>`<div class="slide ${i===0?"on":""}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" aria-hidden="${i===0?"false":"true"}" style="${sl.img?`background-image:url('${esc(sl.img)}')`:`background:${sl.bg}`}"><div class="sov"><h2>${sl.title}</h2><p>${sl.text}</p><button class="btn" data-nav="${sl.nav}">${sl.cta}</button></div>${sl.img?"":`<span class="ph">Photo ${i+1} of ${SLIDES.length} goes here</span>`}</div>`).join("");
+  $("dots").innerHTML=SLIDES.map((_,i)=>`<button class="dot" data-dot="${i}" aria-label="Go to slide ${i+1}" aria-current="${i===0}"></button>`).join("");
+  $("s-play").textContent=playing?"Pause":"Play";$("s-play").setAttribute("aria-label",playing?"Pause slideshow":"Play slideshow");
+}
+function showSlide(n){si=(n+SLIDES.length)%SLIDES.length;document.querySelectorAll(".slide").forEach((el,i)=>{el.classList.toggle("on",i===si);el.setAttribute("aria-hidden",i===si?"false":"true")});document.querySelectorAll(".dot").forEach((d,i)=>d.setAttribute("aria-current",i===si?"true":"false"))}
+function tick(){clearInterval(timer);if(playing&&!hoverPause)timer=setInterval(()=>showSlide(si+1),6500)}
+function closeMenu(){$("mainnav").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}
+function goHome(target){renderHome();show("home");if(target)setTimeout(()=>{const el=$(target);if(el)el.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})},40)}
+document.addEventListener("click",e=>{
+  const n=e.target.closest("[data-nav]");
+  if(n){const k=n.dataset.nav;closeMenu();
+    if(k==="home")goHome();else if(k==="why")goHome("why");else if(k==="about"){show("about")}else if(k==="quiz")goHome("cards");
+    else if(k==="progress"){openProgress()}
+    else if(k==="start"){renderIntake();show("start")}
+    else if(k==="goals"){show("goals")}
+    else if(k==="hgoals"){show("goals");setTimeout(()=>{const el=$("hydration-goals");if(el)el.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})},40)}
+    else if(k==="how")goHome("how");
+    else if(k==="auth"){if(me){doLogout()}else{renderAuth("login");show("auth")}}
+    else if(k==="admin"){renderAdmin();show("admin")}
+    else{show("contact");$("form-msg").innerHTML=""}
+    return}
+  const d=e.target.closest("[data-dot]");if(d){showSlide(+d.dataset.dot);tick();return}
+  const id=e.target.id;
+  if(id==="s-prev"){showSlide(si-1);tick()}
+  if(id==="s-next"){showSlide(si+1);tick()}
+  if(id==="s-play"){playing=!playing;$("s-play").textContent=playing?"Pause":"Play";$("s-play").setAttribute("aria-label",playing?"Pause slideshow":"Play slideshow");tick()}
+  if(id==="why-start")$("start-first").click();
+  if(e.target.closest("#burger")){const o=$("mainnav").classList.toggle("open");$("burger").setAttribute("aria-expanded",o)}
+});
+$("slider").addEventListener("mouseenter",()=>{hoverPause=true;tick()});
+$("slider").addEventListener("mouseleave",()=>{hoverPause=false;tick()});
+$("slider").addEventListener("focusin",()=>{hoverPause=true;tick()});
+$("slider").addEventListener("focusout",()=>{hoverPause=false;tick()});
+/* ---------- Supabase: accounts, intake, results, admin ---------- */
+const SUPABASE_URL="https://kfpnygrdmxsuussamrcj.supabase.co";
+const SUPABASE_KEY="sb_publishable_j_a4xqYwE2LMVP1sthQtMw_TYxpUL1Y";
+const ADMIN_EMAIL="serafenasurvey@gmail.com"; /* the one practitioner who sees the Admin tab */
+const STORE_EMAIL=false; /* set true only after adding an "email" column to intakes and assessments */
+const GOALS=["Easier weight loss", "Eliminate water retention and bloating", "Smoother, clearer skin and brighter eyes", "Wake up feeling well-rested and refreshed", "Increased energy and vitality", "Enhanced concentration and mental clarity", "Clearer sinuses (less congestion)", "Reduce bags or dark circles under the eyes", "Better digestion and bowel movements", "Fewer body aches and pains", "Support a healthy immune system", "Fewer infections", "Support healthy digestive cleansing", "Create healthy lifestyle habits that may reduce parasite exposure"];
+const PRIV="Your health history, medications and signature are saved to a private record. Only you and your practitioner can open it, never other clients, and never sold or shared. Answers are stored securely and are not used for advertising.";
+let sb=null,me=null,remoteH=null,afterAuth="home";
+try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(err){console.warn("Supabase unavailable",err)}
+const isAdmin=()=>!!me&&String(me.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();
+const freshIN=()=>({step:1,goals:[],other:"",cond:"",meds:"",ack:false,sig:"",loaded:false,exists:false,saved:false});
+let IN=freshIN();
+const fmtDT=d=>d?new Date(d).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"";
+const byDate=(x,y)=>String(x.created_at||"")<String(y.created_at||"")?-1:1;
+function toast(t,bad){const d=document.createElement("div");d.className="toast"+(bad?" bad":"");d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+function flash(id,cls,t){const el=$(id);if(el)el.innerHTML=`<div class="${cls}" role="${cls==="alert"?"alert":"status"}">${esc(t)}</div>`}
+function setUser(u){
+  const changed=(me&&me.id)!==(u&&u.id);
+  me=u||null;remoteH=null;
+  if(changed)IN=freshIN();
+  $("nav-auth").textContent=me?"Log out":"Log in";
+  $("nav-signup").hidden=!!me;
+  $("nav-admin").hidden=!isAdmin();
+}
+async function initAuth(){
+  if(!sb)return;
+  sb.auth.onAuthStateChange((ev,s)=>{setUser(s&&s.user);if(ev==="PASSWORD_RECOVERY")setTimeout(()=>{renderAuth("reset");show("auth")},0)});
+  const {data}=await sb.auth.getSession();
+  setUser(data.session&&data.session.user);
+}
+async function doLogout(){
+  try{await sb.auth.signOut()}catch(err){}
+  setUser(null);
+  Q.forEach(q=>{st.answers[q.key]=q.items.map(()=>null);st.follow[q.key]=q.follow.map(()=>false)});
+  try{Object.keys(oth).forEach(k=>delete oth[k])}catch(err){}
+  renderHome();show("home");toast("You are logged out.");
+}
+/* Save one row. Retries with JSON text if a column turns out to be text rather than json. Returns an error or null. */
+async function saveRow(table,row,byUser){
+  const run=async r=>{
+    if(byUser){
+      const {data:ex,error:e0}=await sb.from(table).select("user_id").eq("user_id",me.id).limit(1);
+      if(e0)return e0;
+      return ex&&ex.length?(await sb.from(table).update(r).eq("user_id",me.id)).error:(await sb.from(table).insert(r)).error;
+    }
+    return (await sb.from(table).insert(r)).error;
+  };
+  let err=await run(row);
+  if(err&&Object.values(row).some(v=>v&&typeof v==="object")){
+    const alt={};for(const k in row){const v=row[k];alt[k]=(v&&typeof v==="object")?JSON.stringify(v):v}
+    err=await run(alt);
+  }
+  return err||null;
+}
+/* ----- sign up / log in ----- */
+function renderAuth(mode){
+  mode=mode||"login";
+  const su=mode==="signup",rs=mode==="reset",fg=mode==="forgot";
+  const label={login:"Log in",signup:"Create my account",forgot:"Send reset link",reset:"Save new password"}[mode];
+  $("v-auth").innerHTML=`<div class="panel"><div class="eyebrow">${rs?"New password":su?"Create account":fg?"Reset password":"Welcome back"}</div>
+  <h2>${rs?"Choose a new password":su?"Sign up":fg?"Forgot your password?":"Log in"}</h2>
+  <p class="muted">${su?"An account keeps your health intake and questionnaire results private and saved, so you can see your progress after every retake.":rs?"":fg?"Enter your email and we will send you a link to choose a new one.":"Log in to save your intake and see your past results."}</p>
+  <form id="auth-form" data-mode="${mode}" novalidate>
+   ${rs?"":`<div class="field"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email" required></div>`}
+   ${fg?"":`<div class="field"><label for="a-pass">${rs?"New password":"Password"}</label><input id="a-pass" type="password" autocomplete="${su||rs?"new-password":"current-password"}" minlength="8" required>${su||rs?`<span class="muted" style="font-size:.85rem">At least 8 characters.</span>`:""}</div>`}
+   <div id="auth-msg" role="status"></div>
+   <button class="btn" type="submit">${label}</button></form>
+  <p class="muted" style="margin:18px 0 0;font-size:.92rem">${mode==="login"?`New here? <button class="linkbtn" data-act="auth-signup">Sign up</button> &middot; <button class="linkbtn" data-act="auth-forgot">Forgot password?</button>`:mode==="signup"?`Already have an account? <button class="linkbtn" data-act="auth-login">Log in</button>`:`<button class="linkbtn" data-act="auth-login">Back to log in</button>`}</p></div>`;
+}
+function afterLogin(){
+  const t=afterAuth;afterAuth="home";
+  if(t==="start"){renderIntake();show("start")}else if(t==="progress"){openProgress()}else{renderHome();show("home")}
+}
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="auth-form")return;
+  e.preventDefault();
+  if(!sb){flash("auth-msg","alert","The account service can't be reached right now. Please try again later.");return}
+  const mode=e.target.dataset.mode,email=($("a-email")?$("a-email").value:"").trim(),pw=$("a-pass")?$("a-pass").value:"";
+  if(mode!=="reset"&&!/^\S+@\S+\.\S+$/.test(email)){flash("auth-msg","alert","Please enter a valid email address.");return}
+  if(mode!=="forgot"&&pw.length<8){flash("auth-msg","alert","Your password needs at least 8 characters.");return}
+  const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
+  const home=location.href.split("#")[0];
+  try{
+    if(mode==="signup"){
+      const {data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:home}});if(error)throw error;
+      if(data.session){setUser(data.session.user);afterLogin()}
+      else flash("auth-msg","ok","Almost there. Check your email for a confirmation link, then come back and log in.");
+    }else if(mode==="login"){
+      const {data,error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error;
+      setUser(data.user);afterLogin();
+    }else if(mode==="forgot"){
+      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:home});if(error)throw error;
+      flash("auth-msg","ok","If that email has an account, a reset link is on its way.");
+    }else{
+      const {data,error}=await sb.auth.updateUser({password:pw});if(error)throw error;
+      setUser(data.user);toast("Your password was updated.");afterLogin();
+    }
+  }catch(err){flash("auth-msg","alert",err.message||"Something went wrong. Please try again.")}
+  btn.disabled=false;
+});
+/* ----- four-step health intake ----- */
+function captureIntake(){
+  const g=document.querySelectorAll("[data-g]");
+  if(g.length)IN.goals=[...g].filter(c=>c.checked).map(c=>GOALS[+c.dataset.g]);
+  if($("in-other"))IN.other=$("in-other").value.trim();
+  if($("in-cond"))IN.cond=$("in-cond").value.trim();
+  if($("in-meds"))IN.meds=$("in-meds").value.trim();
+  if($("in-sig"))IN.sig=$("in-sig").value.trim();
+  if($("in-ack"))IN.ack=$("in-ack").checked;
+}
+function intakeCheck(){
+  const s=IN.step;
+  if(s===1&&!IN.goals.length&&!IN.other)return "Please tick at least one goal so your practitioner knows where to start.";
+  if(s===2&&!IN.cond)return 'Please list your conditions and diagnoses, or write "None".';
+  if(s===3&&!IN.meds)return 'Please list your medications, supplements and allergies, or write "None".';
+  if(s===4){if(!IN.ack)return "Please tick the acknowledgment box.";if(IN.sig.length<2)return "Please type your full name as your signature."}
+  return "";
+}
+function intakeStep(){
+  const s=IN.step;
+  if(s===1)return `<h3>What are your detoxification goals?</h3><p class="muted">Would you like to&hellip; tick everything that matters to you. Your practitioner uses this to shape your cleanse.</p>
+   <div class="goal-list">${GOALS.map((g,i)=>`<label><input type="checkbox" data-g="${i}" ${IN.goals.includes(g)?"checked":""}> ${esc(g)}</label>`).join("")}</div>
+   <div class="field"><label for="in-other">Anything else you're hoping for?</label><textarea id="in-other" rows="3">${esc(IN.other)}</textarea></div>`;
+  if(s===2)return `<h3>Health conditions and diagnoses</h3><p class="muted">List any conditions or diagnoses your practitioner should know about, past or present. Write "None" if there are none.</p>
+   <div class="field"><textarea id="in-cond" rows="6" aria-label="Health conditions and diagnoses">${esc(IN.cond)}</textarea></div>`;
+  if(s===3)return `<h3>Medications, supplements and allergies</h3><p class="muted">List everything you take regularly, including supplements, plus any allergies. Write "None" if there are none.</p>
+   <div class="field"><textarea id="in-meds" rows="6" aria-label="Medications, supplements and allergies">${esc(IN.meds)}</textarea></div>`;
+  return `<h3>Medical acknowledgment and signature</h3>
+   <label class="check"><input type="checkbox" id="in-ack" ${IN.ack?"checked":""}><span>I confirm the information I have given is accurate to the best of my knowledge. I understand this program is educational wellness support, not medical advice, diagnosis or treatment, and that I should consult my doctor before making changes, especially if I have a medical condition or take medication.</span></label>
+   <div class="field"><label for="in-sig">Type your full name as your signature</label><input id="in-sig" autocomplete="name" value="${esc(IN.sig)}"></div>`;
+}
+async function renderIntake(){
+  const box=$("v-start");
+  if(!sb){box.innerHTML=`<div class="panel"><h2>Get started</h2><div class="alert">The account service can't be reached right now. Please try again later.</div></div>`;return}
+  if(!me){
+    afterAuth="start";
+    box.innerHTML=`<div class="panel"><div class="eyebrow">Step one</div><h2>Create your account first</h2>
+     <p class="muted">Your health intake is private, so it is saved to your own account. It takes about four minutes.</p>
+     <p><button class="btn" data-act="auth-signup">Sign up</button> <button class="btn ghost" data-act="auth-login">I already have an account</button></p></div>`;
+    return;
+  }
+  if(IN.saved){doneIntake();return}
+  if(!IN.loaded){
+    IN.loaded=true;
+    try{
+      const {data}=await sb.from("intakes").select("*").eq("user_id",me.id).limit(1);
+      const r=data&&data[0];
+      if(r){
+        let g=r.goals;if(typeof g==="string"){try{g=JSON.parse(g)}catch(err){g=[g]}}
+        g=Array.isArray(g)?g:[];
+        IN.exists=true;IN.goals=g.filter(x=>GOALS.includes(x));
+        IN.other=g.filter(x=>!GOALS.includes(x)).map(x=>String(x).replace(/^Other: /,"")).join("; ");
+        IN.cond=r.health_conditions||"";IN.meds=r.medications||"";
+      }
+    }catch(err){}
+  }
+  const names=["Goals","Health","Medications","Signature"];
+  box.innerHTML=`<div class="panel"><div class="eyebrow">Step ${IN.step} of 4 &middot; ${names[IN.step-1]}</div><h2>Your health intake</h2>
+   ${IN.exists?`<div class="ok" style="margin:12px 0">Your intake is already saved. You can review and update it here.</div>`:""}
+   <div class="progress" role="progressbar" aria-valuenow="${IN.step}" aria-valuemin="1" aria-valuemax="4"><i style="width:${IN.step*25}%"></i></div>
+   ${IN.step===1&&PRIV?`<div class="attn"><b>Private and confidential</b>${PRIV}</div>`:""}
+   ${intakeStep()}<div id="in-msg" role="status"></div>
+   <div class="nav">${IN.step>1?`<button class="btn ghost" data-act="in-back">Back</button>`:`<button class="btn ghost" data-nav="home">Back</button>`}
+   ${IN.step<4?`<button class="btn" data-act="in-next">Next</button>`:`<button class="btn" data-act="in-save">Save my intake</button>`}</div></div>`;
+}
+function doneIntake(){
+  $("v-start").innerHTML=`<div class="panel"><div class="eyebrow">All set</div><h2>Your intake is saved</h2>
+   <p class="muted">Thank you. Your practitioner can now see your goals and health details. Begin your assessments whenever you're ready.</p>
+   <p><button class="btn" data-nav="quiz">Begin my assessments</button> <button class="btn ghost" data-act="in-edit">Review my intake</button></p></div>`;
+}
+/* ----- saving and loading results ----- */
+async function saveAssessment(q){
+  if(!sb||!me)return false;
+  const t=score(q),a=st.answers[q.key];
+  const row={user_id:me.id,questionnaire_name:q.full||q.title,score:t,risk_level:lvName(q,levelOf(q,t)),
+    answers:{max:maxOf(q),responses:q.kind==="habits"?hydroDetails(q):q.items.map((n,i)=>({item:n,value:a[i]}))}};
+  if(STORE_EMAIL)row.email=me.email;
+  const err=await saveRow("assessments",row,false);
+  if(err){toast("We couldn't save this result to your account. Please try again.",true);console.warn(err);return false}
+  toast("Result saved to your account.");return true;
+}
+async function fetchHistory(){
+  const {data,error}=await sb.from("assessments").select("*").eq("user_id",me.id);
+  if(error){remoteH=[];toast("We couldn't load your saved results.",true);return}
+  remoteH=(data||[]).map(r=>{
+    const q=Q.find(x=>x.full===r.questionnaire_name||x.title===r.questionnaire_name);
+    return q?{k:q.key,t:r.created_at||new Date(0).toISOString(),s:+r.score}:null;
+  }).filter(Boolean);
+}
+async function openProgress(){
+  if(sb&&me)await fetchHistory();
+  renderProgress();show("progress");
+}
+function authNote(){
+  return me?`<p class="muted" style="margin:0 0 10px">Signed in as ${esc(me.email)}. Every retake is saved to your account.</p>`
+   :`<div class="ok" style="margin:12px 0">Log in or sign up to save your results to your account and see every retake. <button class="linkbtn" data-act="auth-login">Log in</button> &middot; <button class="linkbtn" data-act="auth-signup">Sign up</button></div>`;
+}
+/* ----- practitioner admin view ----- */
+function snapTable(v){
+  let x=v;if(typeof x==="string"){try{x=JSON.parse(x)}catch(err){x=[]}}
+  if(!Array.isArray(x)||!x.length)return `<p class="muted">No scores included.</p>`;
+  return `<div class="tw"><table><tr><th>Questionnaire</th><th>Score</th><th>Level</th></tr>${x.map(r=>`<tr><td>${esc(r.questionnaire||"")}</td><td>${esc(r.score==null?"":r.score)}${r.max?" / "+esc(r.max):""}</td><td>${esc(r.level||"")}</td></tr>`).join("")}</table></div>`;
+}
+const tx=v=>{let x=v;if(typeof x==="string"){try{const p=JSON.parse(x);if(Array.isArray(p))x=p}catch(err){}}return `<p style="white-space:pre-wrap;margin:0 0 10px">${esc(Array.isArray(x)?x.join(", "):(x||"\u2014"))}</p>`};
+async function renderAdmin(){
+  const box=$("v-admin");
+  if(!isAdmin()){box.innerHTML=`<div class="panel"><h2>Practitioner Admin View</h2><p class="muted">This page is for the practitioner only.</p></div>`;return}
+  box.innerHTML=`<div class="panel"><div class="eyebrow">Practitioner</div><h2>Practitioner Admin View</h2><p class="muted">Loading&hellip;</p></div>`;
+  const res=await Promise.all(["intakes","assessments","contact_messages"].map(t=>sb.from(t).select("*")));
+  const bad=res.find(r=>r.error);
+  if(bad){box.innerHTML=`<div class="panel"><h2>Practitioner Admin View</h2><div class="alert">Couldn't load the data: ${esc(bad.error.message)}. Check the Row Level Security policies in Supabase.</div></div>`;return}
+  const [I,A,M]=res.map(r=>r.data||[]);
+  const clients=[...new Set([...I,...A].map(r=>r.user_id))].map(id=>({id,i:I.find(r=>r.user_id===id),s:A.filter(r=>r.user_id===id).sort(byDate)}));
+  M.sort((x,y)=>-byDate(x,y));
+  box.innerHTML=`<div class="adm"><div class="panel"><div class="eyebrow">Practitioner</div><h2>Practitioner Admin View</h2>
+   <p class="muted">${clients.length} clients &middot; ${A.length} saved scores &middot; ${M.length} messages</p>
+   <button class="btn ghost" data-act="adm-refresh">Refresh</button></div>
+   <h2 style="margin:8px 0 14px">Clients</h2>
+   ${clients.length?clients.map(c=>`<details><summary>${esc((c.i&&c.i.email)||(c.s[0]&&c.s[0].email)||"Client "+String(c.id).slice(0,8))} &middot; ${c.s.length} scores</summary>
+     ${c.i?`<div class="eyebrow">Goals</div>${tx(c.i.goals)}<div class="eyebrow">Health conditions</div>${tx(c.i.health_conditions)}<div class="eyebrow">Medications, supplements, allergies</div>${tx(c.i.medications)}<div class="eyebrow">Signature</div>${tx(c.i.signature)}${c.i.created_at?`<p class="muted" style="font-size:.85rem">Intake saved ${esc(fmtDT(c.i.created_at))}</p>`:""}`:`<p class="muted">No intake saved yet.</p>`}
+     <div class="eyebrow">Scores</div>${c.s.length?`<div class="tw"><table><tr><th>Date</th><th>Questionnaire</th><th>Score</th><th>Level</th></tr>${c.s.map(r=>`<tr><td>${esc(fmtDT(r.created_at))}</td><td>${esc(r.questionnaire_name)}</td><td>${esc(r.score)}</td><td>${esc(r.risk_level)}</td></tr>`).join("")}</table></div>`:`<p class="muted">No scores yet.</p>`}</details>`).join(""):`<p class="muted">No clients yet.</p>`}
+   <h2 style="margin:32px 0 14px">Contact messages</h2>
+   ${M.length?M.map(m=>`<details><summary>${esc(m.name)} &middot; ${esc(m.topic)} ${m.created_at?"&middot; "+esc(fmtDT(m.created_at)):""}</summary>
+     <p style="margin:0">${esc(m.email)}${m.phone?" &middot; "+esc(m.phone):""}</p>
+     <p class="muted" style="margin:0">Prefers: ${esc(m.contact_method||"")} &middot; Focus: ${esc(m.focus||"")}${m.start_date?" &middot; Start date: "+esc(m.start_date):""}</p>
+     ${tx(m.message)}${snapTable(m.scores_snapshot)}</details>`).join(""):`<p class="muted">No messages yet.</p>`}</div>`;
+}
+/* ----- one click handler for the new buttons ----- */
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act;
+  if(a==="auth-login"){renderAuth("login");show("auth")}
+  else if(a==="auth-signup"){renderAuth("signup");show("auth")}
+  else if(a==="auth-forgot"){renderAuth("forgot");show("auth")}
+  else if(a==="adm-refresh"){renderAdmin()}
+  else if(a==="in-edit"){IN.saved=false;IN.step=1;renderIntake()}
+  else if(a==="in-back"){captureIntake();IN.step--;renderIntake();window.scrollTo({top:0})}
+  else if(a==="in-next"||a==="in-save"){
+    captureIntake();
+    const bad=intakeCheck();if(bad){flash("in-msg","alert",bad);return}
+    if(a==="in-next"){IN.step++;renderIntake();window.scrollTo({top:0});return}
+    b.disabled=true;
+    const row={user_id:me.id,goals:[...IN.goals,...(IN.other?["Other: "+IN.other]:[])],health_conditions:IN.cond,medications:IN.meds,signature:IN.sig+" (signed "+new Date().toISOString().slice(0,10)+")"};
+    if(STORE_EMAIL)row.email=me.email;
+    const err=await saveRow("intakes",row,true);
+    if(err){b.disabled=false;flash("in-msg","alert","We couldn't save your intake: "+(err.message||"please try again."));console.warn(err)}
+    else{IN.exists=true;IN.saved=true;doneIntake();window.scrollTo({top:0})}
+  }
+});
+/* ----- contact form saves to Supabase ----- */
+$("lead-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const msg=$("form-msg"),name=$("f-name").value.trim(),email=$("f-email").value.trim();
+  if(!name||!/^\S+@\S+\.\S+$/.test(email)){msg.innerHTML='<div class="alert">Please enter your name and a valid email address.</div>';return}
+  if(!$("f-consent").checked){msg.innerHTML='<div class="alert">Please tick the consent box so the practitioner may contact you.</div>';return}
+  if(!sb){msg.innerHTML='<div class="alert">We can\'t reach the server right now. Please try again later.</div>';return}
+  const row={name,email,topic:$("f-topic").value,phone:$("f-phone").value.trim()||null,contact_method:$("f-pref").value,start_date:$("f-start").value||null,focus:$("f-focus").value,message:$("f-note").value.trim(),scores_snapshot:$("f-share").checked?summary():[]};
+  $("f-submit").disabled=true;
+  const err=await saveRow("contact_messages",row,false);
+  if(err){console.warn(err);msg.innerHTML='<div class="alert">Sorry, your message could not be sent. Please try again in a moment.</div>'}
+  else{msg.innerHTML='<div class="ok">Thank you. Your message was received and the practitioner will reach out using your preferred method.</div>';$("lead-form").reset();$("f-share").checked=true}
+  $("f-submit").disabled=false;
+});
+
+buildSlider();tick();
+renderHome();initAuth();
+</script>
+
+</body></html>
