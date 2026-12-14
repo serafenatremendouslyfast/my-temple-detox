@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My Temple Detox</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>try{var b=JSON.parse(localStorage.getItem("mtd_brand_v1")||"null");if(b){var v=b.vars||{},r=document.documentElement;for(var k in v)if(/^--[a-z-]+$/.test(k)&&/^[#a-z0-9 ,.()"'%\-]+$/i.test(v[k]))r.style.setProperty(k,v[k]);if(b.fonts&&/^https:\/\/fonts\.googleapis\.com\/css2\?[A-Za-z0-9+:;=&@.,_-]+$/.test(b.fonts)){var l=document.createElement("link");l.rel="stylesheet";l.id="mtd-fonts";l.href=b.fonts;document.head.appendChild(l)}}}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 /* Layout: single calm column, one section at a time; sage + gold, terracotta only for actions */
@@ -83,7 +84,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .opts label{position:relative;cursor:pointer}
 .opts input{position:absolute;opacity:0}
 .opts span{display:block;text-align:center;font-size:.8rem;padding:.55em .2em;border:1.5px solid var(--line);border-radius:10px;line-height:1.2;min-height:44px;display:flex;align-items:center;justify-content:center}
-.opts input:checked+span{background:var(--sage);border-color:var(--sage);color:var(--surface);font-weight:700}
+.opts input:checked+span{background:var(--sage);border-color:var(--sage);color:var(--terra-ink);font-weight:700}
 .opts input:focus-visible+span{outline:3px solid var(--gold)}
 @media(max-width:520px){.opts{grid-template-columns:repeat(5,1fr)}.opts span{font-size:.68rem;padding:.4em 0}}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
@@ -127,7 +128,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:40px;font
 .how div{border-left:3px solid var(--gold);padding-left:12px}
 .how b{font-family:var(--display);font-size:1.25rem;display:block}
 .info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:8px;border-radius:50%;border:1.5px solid var(--sage);background:transparent;color:var(--sage);font:italic 700 .8rem var(--display);cursor:pointer;vertical-align:middle;padding:0}
-.info[aria-expanded="true"]{background:var(--sage);color:var(--surface)}
+.info[aria-expanded="true"]{background:var(--sage);color:var(--terra-ink)}
 .def{margin:0 0 10px;padding:8px 12px;background:var(--sage-soft);border-radius:8px;font-size:.9rem;color:var(--fg)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:18px 0}
 .chartcard{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;background:var(--surface)}
@@ -143,7 +144,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:40px;font
 .vopts label{position:relative;cursor:pointer;min-width:0}
 .vopts input{position:absolute;opacity:0}
 .vopts span{display:flex;align-items:center;padding:.6em .9em;border:1.5px solid var(--line);border-radius:10px;min-height:44px;font-size:.95rem}
-.vopts input:checked+span{background:var(--sage);border-color:var(--sage);color:var(--surface);font-weight:700}
+.vopts input:checked+span{background:var(--sage);border-color:var(--sage);color:var(--terra-ink);font-weight:700}
 .vopts input:focus-visible+span{outline:3px solid var(--gold)}
 .oth{margin-top:8px;width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.7em .9em}
 .tips{padding-left:1.1em;margin:8px 0 0}.tips li{margin-bottom:6px}
@@ -219,6 +220,14 @@ body.has-ck .toast{bottom:200px}
 .upl:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 .pv{width:100%;max-width:320px;aspect-ratio:16/9;border-radius:12px;background:var(--sage-soft) center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
 .sf .navr{margin-top:4px}
+/* ===== Brand style controls: corner radius, border and shadow ===== */
+.panel,.ab-img,.ckm-card,.cookie{border-radius:var(--rc,18px)}
+.card,.g3 .tile,.slider{border-radius:var(--rc,16px)}
+.adm details{border-radius:var(--rc,14px);border:var(--cb,0);box-shadow:var(--cs,0 1px 2px rgba(38,48,26,.06))}
+.chartcard,.mail,.ok,.alert{border-radius:var(--rc-s,12px)}
+.panel,.card,.g3 .tile{border:var(--cb,0);box-shadow:var(--cs,0 1px 2px rgba(38,48,26,.06),0 10px 28px rgba(38,48,26,.05))}
+.panel[style*="border-left"],.intake{border-left:var(--cb,0)!important}
+.swatch{width:64px!important;height:44px;padding:2px!important;cursor:pointer}
 .sticky-save{position:sticky;bottom:12px;padding:12px 0;background:linear-gradient(transparent,var(--bg) 40%)}
 </style>
 </head><body>
@@ -386,7 +395,7 @@ body.has-ck .toast{bottom:200px}
   <div class="ckm-card" id="ckm-card" role="dialog" aria-modal="true" aria-labelledby="ckm-t" tabindex="-1">
     <h2 id="ckm-t">Cookie settings</h2>
     <p class="muted">Choose what you're comfortable with. You can change this at any time from the footer.</p>
-    <label class="check"><input type="checkbox" checked disabled><span><b>Essential (always on)</b>Keeps you signed in, keeps the site secure and remembers this choice.</span></label>
+    <label class="check"><input type="checkbox" checked disabled><span><b>Essential (always on)</b>Keeps you signed in, keeps the site secure, remembers this choice, and remembers the site's colors, fonts and card styling so pages load without flicker.</span></label>
     <label class="check"><input type="checkbox" id="ck-pref"><span><b>Preferences</b>Keeps your questionnaire results on this device when you are not logged in.</span></label>
     <label class="check"><input type="checkbox" id="ck-ana"><span><b>Analytics</b>Would help us understand how the site is used. Not currently in use on this site.</span></label>
     <div class="nav"><button class="btn ghost" id="ckm-ess" type="button">Essential only</button><button class="btn ghost" id="ckm-all" type="button">Accept all</button><button class="btn" id="ckm-save" type="button">Save choices</button></div>
@@ -1088,6 +1097,7 @@ async function renderAdmin(){
      <p style="margin:0">${esc(m.email)}${m.phone?" &middot; "+esc(m.phone):""}</p>
      <p class="muted" style="margin:0">Prefers: ${esc(m.contact_method||"")} &middot; Focus: ${esc(m.focus||"")}${m.start_date?" &middot; Start date: "+esc(m.start_date):""}</p>
      ${tx(m.message)}${snapTable(m.scores_snapshot)}</details>`).join(""):`<p class="muted">No messages yet.</p>`}</div><div id="adm-content"${admTab==="content"?"":" hidden"}>${contentForm()}</div></div>`;
+  brandPreview();
 }
 /* ----- one click handler for the new buttons ----- */
 document.addEventListener("click",async e=>{
@@ -1099,6 +1109,8 @@ document.addEventListener("click",async e=>{
   else if(a==="adm-refresh"){renderAdmin()}
   else if(a==="adm-tab"){admTab=b.dataset.tab;$("adm-clients").hidden=admTab!=="clients";$("adm-content").hidden=admTab!=="content";document.querySelectorAll("[data-act=adm-tab]").forEach(x=>x.classList.toggle("ghost",x.dataset.tab!==admTab))}
   else if(a==="img-reset"){const n=+b.dataset.n,f=SITE_FIELDS[n];$("sf-"+n).value=f.def;setPv(n,f.def);flash("site-msg","ok","Original photo restored. Press Save all changes to apply it.")}
+  else if(a==="brand-reset"){SITE_FIELDS.forEach((f,n)=>{if(f.type==="color")$("sf-"+n).value=f.def});brandPreview();flash("site-msg","ok","Colors reset to the original palette. Press Save all changes to apply.")}
+  else if(a==="style-reset"){SITE_FIELDS.forEach((f,n)=>{if(f.type==="color"||f.type==="select")$("sf-"+n).value=f.def});brandPreview();flash("site-msg","ok","Brand style reset to the original colors, fonts and cards. Press Save all changes to apply.")}
   else if(a==="in-edit"){IN.saved=false;IN.step=1;renderIntake()}
   else if(a==="in-back"){captureIntake();IN.step--;renderIntake();window.scrollTo({top:0})}
   else if(a==="in-next"||a==="in-save"){
@@ -1175,7 +1187,103 @@ function addTxt(page,group,key,label,type){
   const el=document.querySelector(`[data-ck="${key}"]`);if(!el)return;
   addField(page,group,key,label,type,el.textContent.trim(),v=>{el.textContent=v});
 }
+/* ---------- brand colors (saved in site_settings as brand.accent / brand.bg / brand.surface / brand.text) ---------- */
+const BRAND=[
+ {key:"brand.accent",label:"Primary Accent Color",v:"--sage",fb:"#55672f",hint:"Buttons, links and headline accents."},
+ {key:"brand.bg",label:"Background Color",v:"--bg",fb:"#faf6ea",hint:"The page background."},
+ {key:"brand.surface",label:"Card Surface Color",v:"--surface",fb:"#ffffff",hint:"Cards, panels and forms."},
+ {key:"brand.text",label:"Main Text Color",v:"--fg",fb:"#26301a",hint:"Body text and headings."}];
+const BRAND_PROPS=["--sage","--terra","--terra-ink","--bg","--surface","--fg","--sage-soft","--muted","--line"];
+const hexOk=v=>typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const toHex=a=>"#"+a.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,"0")).join("");
+const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return toHex(x.map((v,i)=>v*(1-t)+y[i]*t))};
+const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const l1=lum(a),l2=lum(b);return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05)};
+function cssHex(name,fb){
+  let v="";try{v=getComputedStyle(document.documentElement).getPropertyValue(name).trim().toLowerCase()}catch(err){}
+  if(/^#[0-9a-f]{3}$/.test(v))v="#"+[...v.slice(1)].map(c=>c+c).join("");
+  return hexOk(v)?v:fb;
+}
+const defOf=k=>{const f=SITE_FIELDS.find(x=>x.key===k);return f?f.def:(BRAND.find(b=>b.key===k)||{}).fb};
+const STYLE=[
+ {key:"style.heading",label:"Heading Font",def:"garamond",hint:"Used for headlines and titles.",opts:[["editorial","Editorial Serif"],["clean","Clean Sans-Serif"],["garamond","Classic Garamond"],["geometric","Modern Geometric"]]},
+ {key:"style.body",label:"Body Font",def:"clean",hint:"Used for paragraphs, buttons and forms.",opts:[["clean","Clean Sans-Serif"],["humanist","Warm Humanist"],["serif","Classic Serif"]]},
+ {key:"style.radius",label:"Card Corner Radius",def:"soft",hint:"The corners of cards, panels and photos.",opts:[["sharp","Sharp"],["soft","Soft Rounded"],["pill","Pill"]]},
+ {key:"style.card",label:"Card Border & Shadow",def:"shadow",hint:"The edge treatment of cards and panels.",opts:[["hairline","Subtle Hairline Border"],["shadow","Soft Shadow Only"],["flat","Borderless Flat"]]}];
+const STYLE_PROPS=["--display","--body","--rc","--rc-s","--cb","--cs"];
+/* Google Fonts are loaded automatically: q is the font's address fragment ("" means it is already loaded) */
+const FONTS={
+ heading:{editorial:{css:'"Playfair Display",Georgia,serif',q:"Playfair+Display:wght@500;600;700"},clean:{css:'"Inter",system-ui,sans-serif',q:"Inter:wght@500;600;700"},garamond:{css:'"Cormorant Garamond",Georgia,serif',q:""},geometric:{css:'"Montserrat",system-ui,sans-serif',q:"Montserrat:wght@500;600;700"}},
+ body:{clean:{css:'"Nunito Sans",system-ui,sans-serif',q:""},humanist:{css:'"Lato",system-ui,sans-serif',q:"Lato:wght@400;700"},serif:{css:'"Lora",Georgia,serif',q:"Lora:wght@400;600;700"}}};
+const RADII={sharp:{"--rc":"4px","--rc-s":"3px"},pill:{"--rc":"32px","--rc-s":"22px"}};
+const CARDS={hairline:{"--cb":"1px solid var(--line)","--cs":"none"},flat:{"--cb":"0","--cs":"none"}};
+const brandVals=()=>{
+  const o={};
+  BRAND.forEach(b=>{o[b.key]=hasSet(b.key)&&hexOk(SET[b.key])?SET[b.key].toLowerCase():null});
+  STYLE.forEach(s=>{o[s.key]=hasSet(s.key)&&s.opts.some(x=>x[0]===SET[s.key])&&SET[s.key]!==s.def?SET[s.key]:null});
+  return o;
+};
+function loadFonts(url){
+  let l=document.getElementById("mtd-fonts");
+  if(!url){if(l)l.remove();return}
+  if(!l){l=document.createElement("link");l.rel="stylesheet";l.id="mtd-fonts";document.head.appendChild(l)}
+  if(l.getAttribute("href")!==url)l.setAttribute("href",url);
+}
+/* Turns the chosen colors, fonts and card styles into the site's CSS variables. Anything left at its original value is not touched. */
+function applyBrand(v,persist){
+  v=v||brandVals();
+  const root=document.documentElement,ef=k=>v[k]||defOf(k),m={};
+  const ac=v["brand.accent"],bg=v["brand.bg"],sf=v["brand.surface"],tx=v["brand.text"];
+  if(ac){m["--sage"]=ac;m["--terra"]=ac;m["--terra-ink"]=ratio(ac,"#ffffff")>=ratio(ac,"#1c1708")?"#ffffff":"#1c1708"}
+  if(bg)m["--bg"]=bg;
+  if(sf)m["--surface"]=sf;
+  if(tx)m["--fg"]=tx;
+  if(ac||bg)m["--sage-soft"]=mix(ef("brand.bg"),ef("brand.accent"),.16);
+  if(bg||tx){m["--muted"]=mix(ef("brand.text"),ef("brand.bg"),.3);m["--line"]=mix(ef("brand.bg"),ef("brand.text"),.14)}
+  const fam=[],hd=FONTS.heading[v["style.heading"]],bd=FONTS.body[v["style.body"]];
+  if(hd){m["--display"]=hd.css;if(hd.q)fam.push(hd.q)}
+  if(bd){m["--body"]=bd.css;if(bd.q)fam.push(bd.q)}
+  if(RADII[v["style.radius"]])Object.assign(m,RADII[v["style.radius"]]);
+  if(CARDS[v["style.card"]])Object.assign(m,CARDS[v["style.card"]]);
+  const url=fam.length?"https://fonts.googleapis.com/css2?family="+fam.join("&family=")+"&display=swap":"";
+  loadFonts(url);
+  [...BRAND_PROPS,...STYLE_PROPS].forEach(p=>root.style.removeProperty(p));
+  Object.keys(m).forEach(p=>root.style.setProperty(p,m[p]));
+  if(persist){try{Object.keys(m).length?localStorage.setItem("mtd_brand_v1",JSON.stringify({vars:m,fonts:url})):localStorage.removeItem("mtd_brand_v1")}catch(err){}}
+}
+function brandFormValues(){
+  const v={};
+  SITE_FIELDS.forEach((f,n)=>{
+    const el=$("sf-"+n);if(!el)return;
+    if(f.type==="color"){const x=String(el.value).toLowerCase();v[f.key]=hexOk(x)&&x!==f.def?x:null}
+    else if(f.type==="select"){v[f.key]=f.opts.some(o=>o[0]===el.value)&&el.value!==f.def?el.value:null}
+  });
+  return v;
+}
+function brandPreview(){
+  const v=brandFormValues();
+  if(!Object.keys(v).length)return;
+  applyBrand(v);
+  SITE_FIELDS.forEach((f,n)=>{if(f.type==="color"){const h=$("hx-"+n),el=$("sf-"+n);if(h&&el)h.textContent=el.value}});
+  const w=$("brand-warn");if(!w)return;
+  const ef=k=>v[k]||defOf(k),msgs=[];
+  const r1=ratio(ef("brand.text"),ef("brand.bg")),r2=ratio(ef("brand.text"),ef("brand.surface")),r3=ratio(ef("brand.accent"),ef("brand.bg"));
+  if(r1<4.5)msgs.push("Main text on the background has a contrast of "+r1.toFixed(1)+":1. At least 4.5:1 is recommended so it is easy to read.");
+  if(r2<4.5)msgs.push("Main text on the card surface has a contrast of "+r2.toFixed(1)+":1. At least 4.5:1 is recommended.");
+  if(r3<3)msgs.push("The accent color is hard to see against the background ("+r3.toFixed(1)+":1), which affects links and headline accents.");
+  w.innerHTML=msgs.length?`<div class="alert" role="alert"><strong>Readability check</strong>${msgs.map(esc).join("<br>")}</div>`:"";
+}
+function closePage(pg){
+  return (pg==="Brand Colors"?`<div id="brand-warn" role="status"></div><div class="navr" style="margin-top:8px"><button type="button" class="btn ghost" data-act="brand-reset">Reset Colors</button><button type="button" class="btn ghost" data-act="style-reset">Reset Brand Style</button></div><p class="muted" style="font-size:.85rem">Colors, fonts and card styles preview instantly on this page. Press <b>Save all changes</b> to keep them. <b>Reset Brand Style</b> restores the original colors, fonts and cards. Visitors using dark mode will see your colors too, so check that text stays easy to read.</p>`:"")+"</details>";
+}
+document.addEventListener("input",e=>{if(e.target.closest("input[type=color][data-key],select[data-key]"))brandPreview()});
+document.addEventListener("change",e=>{if(e.target.closest("select[data-key]"))brandPreview()});
 (function buildSiteFields(){
+  {const root=document.documentElement,keep=BRAND_PROPS.map(p=>[p,root.style.getPropertyValue(p)]);BRAND_PROPS.forEach(p=>root.style.removeProperty(p));
+   BRAND.forEach(b=>addField("Brand Colors","Site palette",b.key,b.label,"color",cssHex(b.v,b.fb),()=>{}));
+   STYLE.forEach(t=>{addField("Brand Colors","Fonts & card style",t.key,t.label,"select",t.def,()=>{});SITE_FIELDS[SITE_FIELDS.length-1].opts=t.opts});
+   keep.forEach(([p,v])=>{if(v)root.style.setProperty(p,v)})}
   const H="Home Page",W="Why My Temple Detox",G="Goals & Hydration",A="About Serafena",C="Contact & Footer";
   addTxt(H,"Welcome section","home.eyebrow","Small line above the headline","text");
   addTxt(H,"Welcome section","home.h1","Main headline","area");
@@ -1214,15 +1322,16 @@ function addTxt(page,group,key,label,type){
   addTxt(C,"Contact page","contact.intro","Contact introduction","area");
   addTxt(C,"Footer","footer.disclaimer","Footer disclaimer","area");
 })();
-function applySite(){
+function applySite(skipBrand){
   SITE_FIELDS.forEach(f=>f.set(hasSet(f.key)?SET[f.key]:f.def));
   buildSlider();showSlide(si);renderHome();
+  if(!skipBrand)applyBrand(undefined,true);
 }
 async function loadSite(){
   if(!sb)return;
   try{
     const {data,error}=await sb.from("site_settings").select("key,value");
-    if(error||!data||!data.length)return;
+    if(error||!data)return;
     data.forEach(r=>{if(typeof r.value==="string")SET[r.key]=r.value});
     applySite();
   }catch(err){console.warn("Site content not loaded",err)}
@@ -1232,6 +1341,10 @@ function admTabs(){
 }
 function fieldHtml(f,n){
   const cur=hasSet(f.key)?SET[f.key]:f.def,id="sf-"+n;
+  if(f.type==="select"){const sel=f.opts.some(o=>o[0]===cur)?cur:f.def,hint=(STYLE.find(t=>t.key===f.key)||{}).hint||"";
+   return `<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-key="${esc(f.key)}">${f.opts.map(o=>`<option value="${esc(o[0])}"${o[0]===sel?" selected":""}>${esc(o[1])}</option>`).join("")}</select>${hint?`<span class="muted" style="font-size:.85rem">${esc(hint)}</span>`:""}</div>`}
+  if(f.type==="color"){const hx=hexOk(cur)?cur:f.def,hint=(BRAND.find(b=>b.key===f.key)||{}).hint||"";
+   return `<div class="field sf"><label for="${id}">${esc(f.label)}</label><div class="navr" style="align-items:center;gap:12px"><input type="color" class="swatch" id="${id}" data-key="${esc(f.key)}" value="${esc(hx)}"><code id="hx-${n}">${esc(hx)}</code></div>${hint?`<span class="muted" style="font-size:.85rem">${esc(hint)}</span>`:""}</div>`}
   if(f.type==="photo")return `<div class="field sf"><label>${esc(f.label)}</label>
    <div class="pv" id="pv-${n}" style="${cur&&safeImg(cur)?`background-image:url('${cur}')`:""}">${cur?"":"<span>Placeholder</span>"}</div>
    <input type="hidden" data-key="${esc(f.key)}" id="${id}" value="${esc(cur)}">
@@ -1241,11 +1354,11 @@ function fieldHtml(f,n){
 function contentForm(){
   let html="",pg=null,gr=null;
   SITE_FIELDS.forEach((f,n)=>{
-    if(f.page!==pg){if(pg!==null)html+="</details>";html+=`<details class="sc"${pg===null?" open":""}><summary>${esc(f.page)}</summary>`;pg=f.page;gr=null}
+    if(f.page!==pg){if(pg!==null)html+=closePage(pg);html+=`<details class="sc"${pg===null?" open":""}><summary>${esc(f.page)}</summary>`;pg=f.page;gr=null}
     if(f.group!==gr){html+=`<div class="eyebrow" style="margin-top:20px">${esc(f.group)}</div>`;gr=f.group}
     html+=fieldHtml(f,n);
   });
-  if(pg!==null)html+="</details>";
+  if(pg!==null)html+=closePage(pg);
   return `<div class="panel"><div class="eyebrow">Practitioner</div><h2>Edit Site Content</h2>
    <p class="muted">Change the main headlines, paragraphs and photos. Leave a box as it is to keep the current wording, or clear it to go back to the original. Photos are saved as soon as they upload. Press <b>Save all changes</b> for everything else.</p></div>
    <form id="site-form" novalidate>${html}<div id="site-msg" role="status"></div><div class="sticky-save"><button class="btn" type="submit">Save all changes</button></div></form>`;
@@ -1260,7 +1373,7 @@ document.addEventListener("submit",async e=>{
     const el=$("sf-"+n);if(!el)return;
     const v=f.type==="photo"?el.value:el.value.trim(),has=hasSet(f.key);
     if(v===""||v===f.def){if(has)del.push(f.key)}
-    else if((f.type!=="photo"||safeImg(v))&&(!has||SET[f.key]!==v))up.push({key:f.key,value:v});
+    else if((f.type==="photo"?safeImg(v):f.type==="color"?hexOk(v):f.type==="select"?f.opts.some(o=>o[0]===v):true)&&(!has||SET[f.key]!==v))up.push({key:f.key,value:v});
   });
   if(!up.length&&!del.length){flash("site-msg","ok","Nothing has changed.");return}
   const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
@@ -1285,7 +1398,7 @@ document.addEventListener("change",async e=>{
   const url=sb.storage.from("site-images").getPublicUrl(path).data.publicUrl;
   const {error:e2}=await sb.from("site_settings").upsert({key:f.key,value:url},{onConflict:"key"});
   if(e2){flash("site-msg","alert","The photo uploaded but couldn't be saved: "+e2.message)}
-  else{SET[f.key]=url;$("sf-"+n).value=url;setPv(n,url);applySite();flash("site-msg","ok","Photo saved and live on the site.")}
+  else{SET[f.key]=url;$("sf-"+n).value=url;setPv(n,url);applySite(true);flash("site-msg","ok","Photo saved and live on the site.")}
   inp.value="";
 });
 
