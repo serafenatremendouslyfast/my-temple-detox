@@ -204,6 +204,22 @@ footer{margin-top:64px;padding-top:32px}
 .adm details{background:var(--surface);border-radius:14px;padding:14px 20px;margin-bottom:10px;box-shadow:0 1px 2px rgba(38,48,26,.06)}
 .adm summary{cursor:pointer;font-weight:600}
 .adm details>*:not(summary){margin-top:12px}
+/* ===== Cookie notice + site content editor ===== */
+.cookie{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,calc(100% - 32px));z-index:45;background:var(--surface);color:var(--fg);border-radius:18px;padding:20px 22px;box-shadow:0 12px 40px rgba(38,48,26,.22),0 0 0 1px var(--line);display:grid;gap:14px}
+.cookie p{margin:4px 0 0;font-size:.92rem}
+.ck-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ck-actions .btn{padding:.6em 1.3em}
+body.has-ck .toast{bottom:200px}
+.ckm{position:fixed;inset:0;z-index:70;background:rgba(20,26,12,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.ckm-card{background:var(--surface);border-radius:18px;padding:clamp(20px,4vw,32px);width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ckm-card .check{margin:14px 0}
+.ckm-card .check b{display:block}
+.upl{position:relative;display:inline-flex;align-items:center}
+.upl input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.upl:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.pv{width:100%;max-width:320px;aspect-ratio:16/9;border-radius:12px;background:var(--sage-soft) center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+.sf .navr{margin-top:4px}
+.sticky-save{position:sticky;bottom:12px;padding:12px 0;background:linear-gradient(transparent,var(--bg) 40%)}
 </style>
 </head><body>
 <div class="wrap">
@@ -220,13 +236,13 @@ footer{margin-top:64px;padding-top:32px}
     <div class="sctl"><button id="s-prev" aria-label="Previous slide">&lsaquo;</button><div class="dots" id="dots"></div><button id="s-play" aria-label="Pause slideshow">Pause</button><button id="s-next" aria-label="Next slide">&rsaquo;</button></div>
   </section>
   <div class="hero" id="about">
-    <div class="eyebrow">Identify &middot; Detox &middot; Transform</div>
-    <h1>Know Thyself. Cleanse What No Longer Serves You. Take Aim at Your Best Self.</h1>
+    <div data-ck="home.eyebrow" class="eyebrow">Identify &middot; Detox &middot; Transform</div>
+    <h1 data-ck="home.h1">Know Thyself. Cleanse What No Longer Serves You. Take Aim at Your Best Self.</h1>
     <h3 class="sub">Introduction</h3>
-    <p>Every wellness journey is personal. Through awareness, discovery, and understanding, we will support you in making intentional lifestyle choices that nurture your body, mind, and spirit. Embrace a healthier, more vibrant version of yourself while cultivating habits that lead to lasting wellness.</p>
-    <p class="tag">Because detox isn't an event. It's a lifestyle.</p>
+    <p data-ck="home.intro">Every wellness journey is personal. Through awareness, discovery, and understanding, we will support you in making intentional lifestyle choices that nurture your body, mind, and spirit. Embrace a healthier, more vibrant version of yourself while cultivating habits that lead to lasting wellness.</p>
+    <p data-ck="home.tag" class="tag">Because detox isn't an event. It's a lifestyle.</p>
     <h3 class="sub">Invitation</h3>
-    <p>Complete a series of wellness assessments, and together we will review your results, discuss your goals, and develop a personalized wellness plan designed to help you identify priorities, overcome challenges, and build sustainable habits for lifelong wellness.</p>
+    <p data-ck="home.invite">Complete a series of wellness assessments, and together we will review your results, discuss your goals, and develop a personalized wellness plan designed to help you identify priorities, overcome challenges, and build sustainable habits for lifelong wellness.</p>
     <div class="ctas"><button class="btn" id="start-first">Begin your assessment</button><button class="btn ghost" data-nav="how">How it works</button></div>
   </div>
   <div class="how" id="how">
@@ -234,9 +250,9 @@ footer{margin-top:64px;padding-top:32px}
     <div><span class="step">02</span><b>See your risk levels</b><span class="muted">Each score is placed on a clear mild, moderate or severe scale with tailored next steps.</span></div>
     <div><span class="step">03</span><b>Learn and cleanse</b><span class="muted">Tap any term for a quick definition, then retake later to compare your progress.</span></div>
   </div>
-  <div class="panel" id="why"><div class="eyebrow">Why My Temple Detox?</div>
-    <h2>Your body is where your whole life happens.</h2>
-    <p style="margin-top:12px;max-width:680px">At My Temple Detox you will find a warm, judgment-free community for people who want to wake up feeling rested and refreshed, enjoy more energy and vitality, and think with greater clarity. You do not have to figure it out alone. Tell us your goals, take your first check-in, and meet a practitioner who will listen.</p>
+  <div class="panel" id="why"><div data-ck="why.eyebrow" class="eyebrow">Why My Temple Detox?</div>
+    <h2 data-ck="why.h2">Your body is where your whole life happens.</h2>
+    <p data-ck="why.p" style="margin-top:12px;max-width:680px">At My Temple Detox you will find a warm, judgment-free community for people who want to wake up feeling rested and refreshed, enjoy more energy and vitality, and think with greater clarity. You do not have to figure it out alone. Tell us your goals, take your first check-in, and meet a practitioner who will listen.</p>
     <p><button class="btn" id="why-start">Start your journey</button></p>
     <p class="muted" style="font-size:.85rem;margin:0">Educational wellness support. Not medical advice.</p></div>
   <h2 id="assess-h" style="margin-top:28px">Your assessments</h2><p class="muted" style="margin:6px 0 14px">Take them in any order and at your own pace. You'll get your score and guidance after each one.</p>
@@ -259,23 +275,23 @@ footer{margin-top:64px;padding-top:32px}
 
 <section data-view="start" id="v-start"></section>
 <section data-view="about" id="v-about">
-  <div class="ab-hero"><div><div class="eyebrow">About Serafena</div><h1 style="font-size:clamp(1.9rem,4.5vw,2.8rem)">A crisis became an invitation to transformation.</h1>
-    <p>For most of my life I lived in Los Angeles, and I found myself caught in destructive patterns and unhealthy lifestyle choices that led me far from the life I was created to live. By 2020, I faced a significant health and spiritual crisis that became a turning point.</p>
+  <div class="ab-hero"><div><div class="eyebrow">About Serafena</div><h1 data-ck="about.h1" style="font-size:clamp(1.9rem,4.5vw,2.8rem)">A crisis became an invitation to transformation.</h1>
+    <p data-ck="about.p1">For most of my life I lived in Los Angeles, and I found myself caught in destructive patterns and unhealthy lifestyle choices that led me far from the life I was created to live. By 2020, I faced a significant health and spiritual crisis that became a turning point.</p>
     <p><b>What seemed like a devastating setback became an invitation to transformation.</b></p></div>
-    <div class="ab-img" role="img" aria-label="Herbal tea, rosemary and a linen journal in soft morning light"><span>Herbal tea, rosemary and a linen journal in soft morning light (photo goes here)</span></div></div>
-  <div class="ab-sec panel"><p>During that season I felt a clear calling from God to begin a journey of fasting, cleansing, prayer and restoration. Although I knew very little about fasting, I stepped forward in faith and traveled to a retreat in the California desert, where I experienced a profound renewal of body, mind and spirit.</p>
+    <div class="ab-img" data-ck-img="about.photo" role="img" aria-label="Herbal tea, rosemary and a linen journal in soft morning light"><span>Herbal tea, rosemary and a linen journal in soft morning light (photo goes here)</span></div></div>
+  <div class="ab-sec panel"><p data-ck="about.s1">During that season I felt a clear calling from God to begin a journey of fasting, cleansing, prayer and restoration. Although I knew very little about fasting, I stepped forward in faith and traveled to a retreat in the California desert, where I experienced a profound renewal of body, mind and spirit.</p>
     <h3>Fasting, prayer, and the slow work of restoration</h3>
-    <p>Through fasting, hydrotherapies, disciplined nutrition, prayer and intentional lifestyle changes, my life began to change. More importantly, I encountered God's presence in a way that awakened a deeper sense of purpose.</p>
-    <p>That experience inspired years of study into detoxification, holistic wellness and faith-centered living. Today I continue expanding my education in drugless health sciences and natural wellness while sharing the principles that helped transform my own life.</p>
-    <p>My mission is to encourage others to pursue wellness from a whole-person perspective, nurturing the spirit, mind and body together. I believe every person has the capacity for renewal, hope and restoration.</p>
-    <p>This work is more than a profession for me. It is a calling. I consider it a ministry dedicated to serving others and pointing people toward the love, grace and healing found in Jesus Christ.</p>
-    <p><i>May your journey lead you closer to health, purpose, and the presence of God.</i></p></div>
+    <p data-ck="about.s2">Through fasting, hydrotherapies, disciplined nutrition, prayer and intentional lifestyle changes, my life began to change. More importantly, I encountered God's presence in a way that awakened a deeper sense of purpose.</p>
+    <p data-ck="about.s3">That experience inspired years of study into detoxification, holistic wellness and faith-centered living. Today I continue expanding my education in drugless health sciences and natural wellness while sharing the principles that helped transform my own life.</p>
+    <p data-ck="about.s4">My mission is to encourage others to pursue wellness from a whole-person perspective, nurturing the spirit, mind and body together. I believe every person has the capacity for renewal, hope and restoration.</p>
+    <p data-ck="about.s5">This work is more than a profession for me. It is a calling. I consider it a ministry dedicated to serving others and pointing people toward the love, grace and healing found in Jesus Christ.</p>
+    <p><i data-ck="about.blessing">May your journey lead you closer to health, purpose, and the presence of God.</i></p></div>
   <div class="g3">
     <div class="tile"><div class="eyebrow">Background</div><h3>Lived experience</h3><p>A health and spiritual crisis in 2020 led to a season of fasting, cleansing, hydrotherapies and prayer in the California desert, a renewal of body, mind and spirit.</p></div>
     <div class="tile"><div class="eyebrow">Background</div><h3>Continuing study</h3><p>Years of study into detoxification, holistic wellness and faith-centered living, and ongoing education in drugless health sciences and natural wellness.</p></div>
     <div class="tile"><div class="eyebrow">Background</div><h3>Assessment-led guidance</h3><p>These questionnaires come from the toxicity work taught through The Health Sciences Academy, so progress is measured rather than guessed at.</p></div></div>
   <div class="eyebrow">A belief I work by</div>
-  <div class="quote">"Your body is not a problem to solve &mdash; it's a temple to tend."</div>
+  <div data-ck="about.quote" class="quote">"Your body is not a problem to solve &mdash; it's a temple to tend."</div>
   <h2>What guides this work</h2>
   <div class="g3 g2">
     <div class="tile"><h3>Mission</h3><p>To encourage others to pursue wellness from a whole-person perspective, nurturing spirit, mind and body together, with education rather than fear, and gentle cleansing rather than extremes.</p></div>
@@ -294,9 +310,9 @@ footer{margin-top:64px;padding-top:32px}
   <p><button class="btn ghost" data-nav="contact">Get in touch</button></p>
 </section>
 <section data-view="goals" id="v-goals">
-  <div class="panel" style="margin-top:18px"><div class="eyebrow">Your goals</div><h1 style="font-size:clamp(1.9rem,4.5vw,2.8rem)">Know where you're headed</h1>
+  <div class="panel" style="margin-top:18px"><div class="eyebrow">Your goals</div><h1 data-ck="goals.h1" style="font-size:clamp(1.9rem,4.5vw,2.8rem)">Know where you're headed</h1>
   <p class="muted" style="max-width:640px">Every cleanse starts with what you want from it. Read about the goals below, then choose the ones that are yours when you sign up. <button type="button" class="linkbtn" data-nav="hgoals">Jump to the hydration goals</button></p></div>
-  <div class="eyebrow">Detoxification goals</div><h2>What are your detoxification goals?</h2><p class="muted">Would you like to&hellip;</p>
+  <div class="eyebrow">Detoxification goals</div><h2 data-ck="goals.detox_h2">What are your detoxification goals?</h2><p class="muted">Would you like to&hellip;</p>
   <div class="g3">
     <div class="tile"><h3>Easier weight loss</h3><p>When the liver and lymph are clearer, the body stops holding onto fluid and fat as a buffer.</p></div>
     <div class="tile"><h3>Wake up feeling well-rested and refreshed</h3><p>A lighter load means less clearing work for your body to do overnight.</p></div>
@@ -305,7 +321,7 @@ footer{margin-top:64px;padding-top:32px}
     <div class="tile"><h3>Fewer body aches and pains</h3><p>Less inflammation in the tissues usually means less stiffness and soreness.</p></div></div>
   <p class="muted">There are fourteen goals on the full checklist. When you sign up you tick the ones that are yours. They're saved into your private health intake alongside your medical details, so your practitioner sees what you're working toward next to every score you record over time.</p>
   <p><button class="btn" data-nav="start">Choose my goals</button> <button class="btn ghost" data-nav="quiz">See the assessments</button></p>
-  <div id="hydration-goals" style="scroll-margin-top:90px;margin-top:36px"></div><div class="eyebrow">Hydration goals</div><h2>Every cleanse runs on water and minerals</h2><p class="muted">Work through these before anything else. The hydration questionnaire checks where you stand.</p>
+  <div id="hydration-goals" style="scroll-margin-top:90px;margin-top:36px"></div><div class="eyebrow">Hydration goals</div><h2 data-ck="goals.hydro_h2">Every cleanse runs on water and minerals</h2><p data-ck="goals.hydro_intro" class="muted">Work through these before anything else. The hydration questionnaire checks where you stand.</p>
   <div class="g3">
     <div class="tile"><h3>2&ndash;3 litres of clean water</h3><p>Spread through the day rather than in a few large bursts, so your body can actually use it. Filtered where you can.</p></div>
     <div class="tile"><h3>Begin with warm water</h3><p>500 ml of warm water with lemon or a pinch of sea salt on waking, before coffee. It wakes up digestion and replaces what you lost overnight.</p></div>
@@ -328,8 +344,8 @@ footer{margin-top:64px;padding-top:32px}
 <section data-view="contact" id="v-contact">
   <div class="panel">
     <div class="eyebrow">Contact</div>
-    <h2>Ask a question</h2>
-    <p class="muted">Wondering whether a cleanse is right for you, or have a question about something you read here? Write below and it comes straight to me. You can also ask for a call. Educational guidance only, never a substitute for medical care.</p>
+    <h2 data-ck="contact.h2">Ask a question</h2>
+    <p data-ck="contact.intro" class="muted">Wondering whether a cleanse is right for you, or have a question about something you read here? Write below and it comes straight to me. You can also ask for a call. Educational guidance only, never a substitute for medical care.</p>
     <form id="lead-form" novalidate>
       <div class="two">
         <div class="field"><label for="f-name">Full name</label><input id="f-name" autocomplete="name" required></div>
@@ -355,10 +371,26 @@ footer{margin-top:64px;padding-top:32px}
 
 <footer>
   <strong>My Temple Detox</strong>
-  <p>For education and self-awareness only. Nothing here is medical advice, a diagnosis, or a treatment. If you have significant symptoms, consult a medical doctor.</p>
-  <div class="fl"><button data-nav="about">About</button><button data-nav="contact">Contact</button><button data-nav="goals">Goals</button><button data-nav="quiz">Assessments</button><a href="https://mytempledetox.base44.app" target="_blank" rel="noopener">Open the app</a></div>
+  <p data-ck="footer.disclaimer">For education and self-awareness only. Nothing here is medical advice, a diagnosis, or a treatment. If you have significant symptoms, consult a medical doctor.</p>
+  <div class="fl"><button data-nav="about">About</button><button data-nav="contact">Contact</button><button data-nav="goals">Goals</button><button data-nav="quiz">Assessments</button><button type="button" data-cookie="open">Cookie settings</button><a href="https://mytempledetox.base44.app" target="_blank" rel="noopener">Open the app</a></div>
   <p>Questionnaire content &copy; TheHealthSciencesAcademy.org, used here as course material.</p>
 </footer>
+</div>
+
+<div id="cookie-banner" class="cookie" role="dialog" aria-labelledby="ck-t" aria-describedby="ck-d" hidden>
+  <div><strong id="ck-t">A gentle note about cookies</strong>
+  <p id="ck-d" class="muted">We use a small amount of browser storage to keep you signed in and to remember your choices. With your permission, we can also keep your questionnaire results on this device. We never use advertising cookies.</p></div>
+  <div class="ck-actions"><button class="btn" id="ck-all" type="button">Accept all</button><button class="btn ghost" id="ck-ess" type="button">Essential only</button><button class="btn ghost" id="ck-cust" type="button">Customize</button></div>
+</div>
+<div id="ck-modal" class="ckm" hidden>
+  <div class="ckm-card" id="ckm-card" role="dialog" aria-modal="true" aria-labelledby="ckm-t" tabindex="-1">
+    <h2 id="ckm-t">Cookie settings</h2>
+    <p class="muted">Choose what you're comfortable with. You can change this at any time from the footer.</p>
+    <label class="check"><input type="checkbox" checked disabled><span><b>Essential (always on)</b>Keeps you signed in, keeps the site secure and remembers this choice.</span></label>
+    <label class="check"><input type="checkbox" id="ck-pref"><span><b>Preferences</b>Keeps your questionnaire results on this device when you are not logged in.</span></label>
+    <label class="check"><input type="checkbox" id="ck-ana"><span><b>Analytics</b>Would help us understand how the site is used. Not currently in use on this site.</span></label>
+    <div class="nav"><button class="btn ghost" id="ckm-ess" type="button">Essential only</button><button class="btn ghost" id="ckm-all" type="button">Accept all</button><button class="btn" id="ckm-save" type="button">Save choices</button></div>
+  </div>
 </div>
 
 <script>
@@ -705,8 +737,8 @@ function summary(){return Q.filter(done).map(q=>{const t=score(q);return {questi
 /* ---------- progress tracking ---------- */
 const HK="mtd_history_v1";
 function loadH(){try{return JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){return[]}}
-function saveH(a){try{localStorage.setItem(HK,JSON.stringify(a))}catch(e){}}
-function saveEntry(q){if(sb&&me){saveAssessment(q)}else{const h=loadH();h.push({k:q.key,t:new Date().toISOString(),s:score(q)});saveH(h)}}
+function saveH(a){if(!cookieOK("preferences"))return;try{localStorage.setItem(HK,JSON.stringify(a))}catch(e){}}
+function saveEntry(q){if(sb&&me){saveAssessment(q)}else{if(!cookieOK("preferences")){toast("This result is not being kept on this device. Choose Accept all in Cookie settings, or log in, to keep your history.");return}const h=loadH();h.push({k:q.key,t:new Date().toISOString(),s:score(q)});saveH(h)}}
 let sample=false;
 function sampleH(){const shape={metal:[88,79,70,61,52,45],chem:[70,63,58,47,41,36],gi:[75,68,59,52,44,38],liver:[56,50,44,37,31,27],myco:[82,74,66,58,49,43],hydro:[17,15,13,10,8,7]};const base=Date.now()-5*7*864e5,out=[];for(const k in shape)shape[k].forEach((s,i)=>out.push({k,t:new Date(base+i*7*864e5).toISOString(),s}));return out}
 function fmtD(t){return new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"})}
@@ -795,7 +827,7 @@ const SLIDES=[
 ];
 let si=0,playing=!window.matchMedia("(prefers-reduced-motion:reduce)").matches,timer=null,hoverPause=false;
 function buildSlider(){
-  $("slides").innerHTML=SLIDES.map((sl,i)=>`<div class="slide ${i===0?"on":""}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" aria-hidden="${i===0?"false":"true"}" style="${sl.img?`background-image:url('${esc(sl.img)}')`:`background:${sl.bg}`}"><div class="sov"><h2>${sl.title}</h2><p>${sl.text}</p><button class="btn" data-nav="${sl.nav}">${sl.cta}</button></div>${sl.img?"":`<span class="ph">Photo ${i+1} of ${SLIDES.length} goes here</span>`}</div>`).join("");
+  $("slides").innerHTML=SLIDES.map((sl,i)=>`<div class="slide ${i===0?"on":""}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" aria-hidden="${i===0?"false":"true"}" style="${sl.img?`background-image:url('${esc(sl.img)}')`:`background:${sl.bg}`}"><div class="sov"><h2>${esc(sl.title)}</h2><p>${esc(sl.text)}</p><button class="btn" data-nav="${sl.nav}">${sl.cta}</button></div>${sl.img?"":`<span class="ph">Photo ${i+1} of ${SLIDES.length} goes here</span>`}</div>`).join("");
   $("dots").innerHTML=SLIDES.map((_,i)=>`<button class="dot" data-dot="${i}" aria-label="Go to slide ${i+1}" aria-current="${i===0}"></button>`).join("");
   $("s-play").textContent=playing?"Pause":"Play";$("s-play").setAttribute("aria-label",playing?"Pause slideshow":"Play slideshow");
 }
@@ -1044,7 +1076,7 @@ async function renderAdmin(){
   const [I,A,M]=res.map(r=>r.data||[]);
   const clients=[...new Set([...I,...A].map(r=>r.user_id))].map(id=>({id,i:I.find(r=>r.user_id===id),s:A.filter(r=>r.user_id===id).sort(byDate)}));
   M.sort((x,y)=>-byDate(x,y));
-  box.innerHTML=`<div class="adm"><div class="panel"><div class="eyebrow">Practitioner</div><h2>Practitioner Admin View</h2>
+  box.innerHTML=`<div class="adm">${admTabs()}<div id="adm-clients"${admTab==="content"?" hidden":""}><div class="panel"><div class="eyebrow">Practitioner</div><h2>Practitioner Admin View</h2>
    <p class="muted">${clients.length} clients &middot; ${A.length} saved scores &middot; ${M.length} messages</p>
    <button class="btn ghost" data-act="adm-refresh">Refresh</button></div>
    <h2 style="margin:8px 0 14px">Clients</h2>
@@ -1055,7 +1087,7 @@ async function renderAdmin(){
    ${M.length?M.map(m=>`<details><summary>${esc(m.name)} &middot; ${esc(m.topic)} ${m.created_at?"&middot; "+esc(fmtDT(m.created_at)):""}</summary>
      <p style="margin:0">${esc(m.email)}${m.phone?" &middot; "+esc(m.phone):""}</p>
      <p class="muted" style="margin:0">Prefers: ${esc(m.contact_method||"")} &middot; Focus: ${esc(m.focus||"")}${m.start_date?" &middot; Start date: "+esc(m.start_date):""}</p>
-     ${tx(m.message)}${snapTable(m.scores_snapshot)}</details>`).join(""):`<p class="muted">No messages yet.</p>`}</div>`;
+     ${tx(m.message)}${snapTable(m.scores_snapshot)}</details>`).join(""):`<p class="muted">No messages yet.</p>`}</div><div id="adm-content"${admTab==="content"?"":" hidden"}>${contentForm()}</div></div>`;
 }
 /* ----- one click handler for the new buttons ----- */
 document.addEventListener("click",async e=>{
@@ -1065,6 +1097,8 @@ document.addEventListener("click",async e=>{
   else if(a==="auth-signup"){renderAuth("signup");show("auth")}
   else if(a==="auth-forgot"){renderAuth("forgot");show("auth")}
   else if(a==="adm-refresh"){renderAdmin()}
+  else if(a==="adm-tab"){admTab=b.dataset.tab;$("adm-clients").hidden=admTab!=="clients";$("adm-content").hidden=admTab!=="content";document.querySelectorAll("[data-act=adm-tab]").forEach(x=>x.classList.toggle("ghost",x.dataset.tab!==admTab))}
+  else if(a==="img-reset"){const n=+b.dataset.n,f=SITE_FIELDS[n];$("sf-"+n).value=f.def;setPv(n,f.def);flash("site-msg","ok","Original photo restored. Press Save all changes to apply it.")}
   else if(a==="in-edit"){IN.saved=false;IN.step=1;renderIntake()}
   else if(a==="in-back"){captureIntake();IN.step--;renderIntake();window.scrollTo({top:0})}
   else if(a==="in-next"||a==="in-save"){
@@ -1094,8 +1128,169 @@ $("lead-form").addEventListener("submit",async e=>{
   $("f-submit").disabled=false;
 });
 
+/* ---------- cookie choices ---------- */
+const CK_KEY="mtd_cookie_prefs_v1";
+let PREFS=null,ckLast=null;
+try{const p=JSON.parse(localStorage.getItem(CK_KEY));if(p&&p.v===1)PREFS=p}catch(err){}
+const cookieOK=c=>c==="essential"||!!(PREFS&&PREFS[c]);
+function setPrefs(pref,ana){
+  PREFS={v:1,preferences:!!pref,analytics:!!ana,ts:new Date().toISOString()};
+  try{localStorage.setItem(CK_KEY,JSON.stringify(PREFS))}catch(err){}
+  if(!PREFS.preferences){try{localStorage.removeItem(HK)}catch(err){}}
+  $("cookie-banner").hidden=true;document.body.classList.remove("has-ck");closeCookieModal();
+  window.dispatchEvent(new CustomEvent("mtd-consent",{detail:PREFS}));
+}
+function openCookieModal(){
+  ckLast=document.activeElement;
+  $("ck-pref").checked=!!(PREFS&&PREFS.preferences);$("ck-ana").checked=!!(PREFS&&PREFS.analytics);
+  $("ck-modal").hidden=false;$("ckm-card").focus();
+}
+function closeCookieModal(){if($("ck-modal").hidden)return;$("ck-modal").hidden=true;if(ckLast&&ckLast.focus)ckLast.focus()}
+function initCookies(){if(!PREFS){$("cookie-banner").hidden=false;document.body.classList.add("has-ck")}}
+document.addEventListener("click",e=>{
+  const id=e.target.id;
+  if(id==="ck-all"||id==="ckm-all")setPrefs(true,true);
+  else if(id==="ck-ess"||id==="ckm-ess")setPrefs(false,false);
+  else if(id==="ck-cust"||e.target.closest("[data-cookie]"))openCookieModal();
+  else if(id==="ckm-save")setPrefs($("ck-pref").checked,$("ck-ana").checked);
+  else if(id==="ck-modal")closeCookieModal();
+});
+document.addEventListener("keydown",e=>{
+  const m=$("ck-modal");if(!m||m.hidden)return;
+  if(e.key==="Escape"){closeCookieModal();return}
+  if(e.key==="Tab"){
+    const f=[...m.querySelectorAll("button,input:not([disabled])")],first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===first||document.activeElement===$("ckm-card"))){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+/* ---------- editable site content (saved in Supabase table site_settings) ---------- */
+const SET={}; /* saved values: key -> value */
+const SITE_FIELDS=[];
+let admTab="clients";
+const hasSet=k=>Object.prototype.hasOwnProperty.call(SET,k);
+const safeImg=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&!/["'()\\\s<>]/.test(u)}catch(err){return false}};
+function addField(page,group,key,label,type,def,set){SITE_FIELDS.push({page,group,key,label,type,def,set})}
+function addTxt(page,group,key,label,type){
+  const el=document.querySelector(`[data-ck="${key}"]`);if(!el)return;
+  addField(page,group,key,label,type,el.textContent.trim(),v=>{el.textContent=v});
+}
+(function buildSiteFields(){
+  const H="Home Page",W="Why My Temple Detox",G="Goals & Hydration",A="About Serafena",C="Contact & Footer";
+  addTxt(H,"Welcome section","home.eyebrow","Small line above the headline","text");
+  addTxt(H,"Welcome section","home.h1","Main headline","area");
+  addTxt(H,"Welcome section","home.intro","Introduction paragraph","area");
+  addTxt(H,"Welcome section","home.tag","Highlighted line","text");
+  addTxt(H,"Welcome section","home.invite","Invitation paragraph","area");
+  SLIDES.forEach((s,i)=>{
+    const g="Slideshow: slide "+(i+1),p="home.slide"+(i+1);
+    addField(H,g,p+".title","Headline","text",s.title,v=>{SLIDES[i].title=v});
+    addField(H,g,p+".text","Short text","area",s.text,v=>{SLIDES[i].text=v});
+    addField(H,g,p+".img","Photo","photo",s.img,v=>{if(safeImg(v))SLIDES[i].img=v});
+  });
+  Q.forEach(q=>addField(H,"Assessment card photos","home.card."+q.key+".img",(q.full||q.title)+" card photo","photo",(CARDIMG[q.key]||{}).img||"",v=>{if(CARDIMG[q.key]&&safeImg(v))CARDIMG[q.key].img=v}));
+  addTxt(W,"Why section","why.eyebrow","Small line above the headline","text");
+  addTxt(W,"Why section","why.h2","Headline","text");
+  addTxt(W,"Why section","why.p","Paragraph","area");
+  addTxt(G,"Goals page","goals.h1","Page headline","text");
+  addTxt(G,"Goals page","goals.detox_h2","Detoxification goals headline","text");
+  addTxt(G,"Hydration goals","goals.hydro_h2","Hydration headline","text");
+  addTxt(G,"Hydration goals","goals.hydro_intro","Hydration introduction","area");
+  addTxt(A,"Story","about.h1","Page headline","text");
+  const ab=document.querySelector('[data-ck-img="about.photo"]');
+  if(ab)addField(A,"Story","about.photo","Main photo (replaces the placeholder box)","photo","",v=>{
+    const sp=ab.querySelector("span");
+    if(v&&safeImg(v)){ab.style.background=`url("${v}") center/cover no-repeat`;if(sp)sp.hidden=true}
+    else{ab.style.background="";if(sp)sp.hidden=false}});
+  addTxt(A,"Story","about.p1","Opening paragraph","area");
+  addTxt(A,"Story","about.s1","Story paragraph 1","area");
+  addTxt(A,"Story","about.s2","Story paragraph 2","area");
+  addTxt(A,"Story","about.s3","Story paragraph 3","area");
+  addTxt(A,"Story","about.s4","Story paragraph 4 (mission)","area");
+  addTxt(A,"Story","about.s5","Story paragraph 5","area");
+  addTxt(A,"Story","about.blessing","Closing blessing","text");
+  addTxt(A,"Quote","about.quote","Quote","text");
+  addTxt(C,"Contact page","contact.h2","Contact headline","text");
+  addTxt(C,"Contact page","contact.intro","Contact introduction","area");
+  addTxt(C,"Footer","footer.disclaimer","Footer disclaimer","area");
+})();
+function applySite(){
+  SITE_FIELDS.forEach(f=>f.set(hasSet(f.key)?SET[f.key]:f.def));
+  buildSlider();showSlide(si);renderHome();
+}
+async function loadSite(){
+  if(!sb)return;
+  try{
+    const {data,error}=await sb.from("site_settings").select("key,value");
+    if(error||!data||!data.length)return;
+    data.forEach(r=>{if(typeof r.value==="string")SET[r.key]=r.value});
+    applySite();
+  }catch(err){console.warn("Site content not loaded",err)}
+}
+function admTabs(){
+  return `<div class="nav" style="justify-content:flex-start;margin:0 0 20px"><button class="btn ${admTab==="clients"?"":"ghost"}" data-act="adm-tab" data-tab="clients">Clients &amp; messages</button><button class="btn ${admTab==="content"?"":"ghost"}" data-act="adm-tab" data-tab="content">Edit site content</button></div>`;
+}
+function fieldHtml(f,n){
+  const cur=hasSet(f.key)?SET[f.key]:f.def,id="sf-"+n;
+  if(f.type==="photo")return `<div class="field sf"><label>${esc(f.label)}</label>
+   <div class="pv" id="pv-${n}" style="${cur&&safeImg(cur)?`background-image:url('${cur}')`:""}">${cur?"":"<span>Placeholder</span>"}</div>
+   <input type="hidden" data-key="${esc(f.key)}" id="${id}" value="${esc(cur)}">
+   <div class="navr"><label class="btn ghost upl">Upload photo<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-up="${n}" aria-label="Upload photo: ${esc(f.label)}"></label><button type="button" class="btn ghost" data-act="img-reset" data-n="${n}">Use original</button></div></div>`;
+  return `<div class="field"><label for="${id}">${esc(f.label)}</label>${f.type==="area"?`<textarea id="${id}" data-key="${esc(f.key)}" rows="4">${esc(cur)}</textarea>`:`<input id="${id}" data-key="${esc(f.key)}" value="${esc(cur)}">`}</div>`;
+}
+function contentForm(){
+  let html="",pg=null,gr=null;
+  SITE_FIELDS.forEach((f,n)=>{
+    if(f.page!==pg){if(pg!==null)html+="</details>";html+=`<details class="sc"${pg===null?" open":""}><summary>${esc(f.page)}</summary>`;pg=f.page;gr=null}
+    if(f.group!==gr){html+=`<div class="eyebrow" style="margin-top:20px">${esc(f.group)}</div>`;gr=f.group}
+    html+=fieldHtml(f,n);
+  });
+  if(pg!==null)html+="</details>";
+  return `<div class="panel"><div class="eyebrow">Practitioner</div><h2>Edit Site Content</h2>
+   <p class="muted">Change the main headlines, paragraphs and photos. Leave a box as it is to keep the current wording, or clear it to go back to the original. Photos are saved as soon as they upload. Press <b>Save all changes</b> for everything else.</p></div>
+   <form id="site-form" novalidate>${html}<div id="site-msg" role="status"></div><div class="sticky-save"><button class="btn" type="submit">Save all changes</button></div></form>`;
+}
+function setPv(n,url){const pv=$("pv-"+n);if(!pv)return;pv.style.backgroundImage=url&&safeImg(url)?`url('${url}')`:"";pv.innerHTML=url?"":"<span>Placeholder</span>"}
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="site-form")return;
+  e.preventDefault();
+  if(!isAdmin()||!sb)return;
+  const up=[],del=[];
+  SITE_FIELDS.forEach((f,n)=>{
+    const el=$("sf-"+n);if(!el)return;
+    const v=f.type==="photo"?el.value:el.value.trim(),has=hasSet(f.key);
+    if(v===""||v===f.def){if(has)del.push(f.key)}
+    else if((f.type!=="photo"||safeImg(v))&&(!has||SET[f.key]!==v))up.push({key:f.key,value:v});
+  });
+  if(!up.length&&!del.length){flash("site-msg","ok","Nothing has changed.");return}
+  const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
+  let err=null;
+  if(up.length)err=(await sb.from("site_settings").upsert(up,{onConflict:"key"})).error;
+  if(!err&&del.length)err=(await sb.from("site_settings").delete().in("key",del)).error;
+  if(err){flash("site-msg","alert","We couldn't save: "+err.message+". Check the site_settings policies in Supabase.");console.warn(err)}
+  else{up.forEach(r=>{SET[r.key]=r.value});del.forEach(k=>{delete SET[k]});applySite();flash("site-msg","ok","Saved. Your changes are now live on the site.")}
+  btn.disabled=false;
+});
+document.addEventListener("change",async e=>{
+  const inp=e.target.closest("input[data-up]");if(!inp)return;
+  const n=+inp.dataset.up,f=SITE_FIELDS[n],file=inp.files&&inp.files[0];
+  if(!file||!f||!isAdmin()||!sb)return;
+  const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif"}[file.type];
+  if(!ext){flash("site-msg","alert","Please choose a PNG, JPG, WebP or GIF image.");inp.value="";return}
+  if(file.size>5*1024*1024){flash("site-msg","alert","That photo is over 5 MB. Please choose a smaller one.");inp.value="";return}
+  flash("site-msg","ok","Uploading "+file.name+"\u2026");
+  const path=f.key.replace(/[^a-z0-9]+/gi,"-")+"-"+Date.now()+"."+ext;
+  const {error}=await sb.storage.from("site-images").upload(path,file,{contentType:file.type,cacheControl:"31536000"});
+  if(error){flash("site-msg","alert","Upload failed: "+error.message+". Check the site-images bucket policies.");inp.value="";return}
+  const url=sb.storage.from("site-images").getPublicUrl(path).data.publicUrl;
+  const {error:e2}=await sb.from("site_settings").upsert({key:f.key,value:url},{onConflict:"key"});
+  if(e2){flash("site-msg","alert","The photo uploaded but couldn't be saved: "+e2.message)}
+  else{SET[f.key]=url;$("sf-"+n).value=url;setPv(n,url);applySite();flash("site-msg","ok","Photo saved and live on the site.")}
+  inp.value="";
+});
+
 buildSlider();tick();
-renderHome();initAuth();
+renderHome();initAuth();loadSite();initCookies();
 </script>
 
 </body></html>
